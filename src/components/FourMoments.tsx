@@ -1,20 +1,18 @@
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Flame, ArrowRight } from 'lucide-react';
 import { CULINARY_STAGES } from '../data/showcaseData';
 
 export const FourMoments: React.FC = () => {
-  const shouldReduceMotion = useReducedMotion();
   const [activeIdx, setActiveIdx] = useState(0);
   const current = CULINARY_STAGES[activeIdx];
 
   useEffect(() => {
-    if (shouldReduceMotion) return;
     const timer = window.setInterval(() => {
       setActiveIdx((prev) => (prev + 1) % CULINARY_STAGES.length);
     }, 5200);
     return () => window.clearInterval(timer);
-  }, [shouldReduceMotion]);
+  }, []);
 
   return (
     <section
@@ -61,7 +59,7 @@ export const FourMoments: React.FC = () => {
                       className="h-full gold-gradient-bg"
                       initial={{ width: '0%' }}
                       animate={{ width: active ? '100%' : idx < activeIdx ? '100%' : '0%' }}
-                      transition={{ duration: active && !shouldReduceMotion ? 5 : 0.3, ease: 'linear' }}
+                      transition={{ duration: active ? 5 : 0.3, ease: 'linear' }}
                     />
                   </div>
                 </button>
@@ -77,9 +75,9 @@ export const FourMoments: React.FC = () => {
             <AnimatePresence mode="wait">
               <motion.div
                 key={current.id}
-                initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+                initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={shouldReduceMotion ? undefined : { opacity: 0, y: -14 }}
+                exit={{ opacity: 0, y: -14 }}
                 transition={{ duration: 0.35 }}
                 className="aurum-card rounded-3xl p-6 sm:p-8"
               >
@@ -137,14 +135,10 @@ export const FourMoments: React.FC = () => {
           <div className="lg:col-span-7 order-1 lg:order-2 relative flex items-center justify-center py-6">
             {/* Lightweight GPU Fire Flame Radial Aura (no heavy CSS blur filter) */}
             <motion.div
-              animate={
-                shouldReduceMotion
-                  ? undefined
-                  : {
-                      scale: [0.96, 1.07, 0.96],
-                      opacity: [0.55, 0.85, 0.55],
-                    }
-              }
+              animate={{
+                scale: [0.96, 1.07, 0.96],
+                opacity: [0.55, 0.85, 0.55],
+              }}
               transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
               className="absolute w-[92%] h-[92%] rounded-full pointer-events-none will-change-transform"
               style={{
@@ -154,8 +148,7 @@ export const FourMoments: React.FC = () => {
             />
 
             {/* Levitating Whole Spices (visible on mobile & PC, GPU transform only) */}
-            {!shouldReduceMotion && (
-              <>
+            <>
                 {/* Star Anise */}
                 <motion.div
                   animate={{ y: [-6, 8, -6], rotate: [0, 14, 0] }}
@@ -197,8 +190,7 @@ export const FourMoments: React.FC = () => {
                   <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#7A9A4E] inline-block" />
                   <span>Cardamom &amp; Bay</span>
                 </motion.div>
-              </>
-            )}
+            </>
 
             {/* Framed Stage Image with Fire-Flame Transition Wipe */}
             <div className="relative w-full max-w-xl aspect-[4/3] rounded-3xl overflow-hidden border border-[#D4AF37]/35 shadow-[0_24px_60px_rgba(0,0,0,0.65)] bg-[#181412]">
@@ -207,28 +199,26 @@ export const FourMoments: React.FC = () => {
                   key={current.id}
                   src={current.image}
                   alt={current.title}
-                  initial={shouldReduceMotion ? false : { opacity: 0, scale: 1.05 }}
+                  initial={{ opacity: 0, scale: 1.05 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  exit={shouldReduceMotion ? undefined : { opacity: 0 }}
+                  exit={{ opacity: 0 }}
                   transition={{ duration: 0.45 }}
                   className="w-full h-full object-cover will-change-transform"
                 />
               </AnimatePresence>
 
               {/* Golden-Amber Fire Flame Wipe on Stage Change */}
-              {!shouldReduceMotion && (
-                <motion.div
-                  key={`wipe-${current.id}`}
-                  initial={{ y: '100%', opacity: 0.9 }}
-                  animate={{ y: '-110%', opacity: 0 }}
-                  transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-                  className="absolute inset-0 pointer-events-none will-change-transform"
-                  style={{
-                    background:
-                      'linear-gradient(0deg, rgba(200,75,49,0.75) 0%, rgba(224,122,43,0.65) 45%, rgba(245,215,127,0.45) 75%, rgba(13,11,10,0) 100%)',
-                  }}
-                />
-              )}
+              <motion.div
+                key={`wipe-${current.id}`}
+                initial={{ y: '100%', opacity: 0.9 }}
+                animate={{ y: '-110%', opacity: 0 }}
+                transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+                className="absolute inset-0 pointer-events-none will-change-transform"
+                style={{
+                  background:
+                    'linear-gradient(0deg, rgba(200,75,49,0.75) 0%, rgba(224,122,43,0.65) 45%, rgba(245,215,127,0.45) 75%, rgba(13,11,10,0) 100%)',
+                }}
+              />
               <div
                 className="absolute inset-0 pointer-events-none"
                 style={{

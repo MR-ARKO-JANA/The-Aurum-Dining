@@ -1,12 +1,10 @@
 import React from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Sparkles, MessageCircle, ArrowDown } from 'lucide-react';
 import { AurumEmblem } from './AurumEmblem';
 import { CONTACT, MARQUEE_ITEMS } from '../data/showcaseData';
 
 export const HeroSection: React.FC = () => {
-  const shouldReduceMotion = useReducedMotion();
-
   return (
     <section
       id="hero"
@@ -14,7 +12,7 @@ export const HeroSection: React.FC = () => {
     >
       {/* Full-bleed Ambience Backdrop with Subtle Scale Settle */}
       <motion.div
-        initial={shouldReduceMotion ? { scale: 1 } : { scale: 1.05 }}
+        initial={{ scale: 1.05 }}
         animate={{ scale: 1 }}
         transition={{ duration: 1.8, ease: 'easeOut' }}
         className="absolute inset-0 z-0"
@@ -36,7 +34,7 @@ export const HeroSection: React.FC = () => {
       {/* Center Hero Content */}
       <div className="relative z-10 flex-1 flex flex-col items-center justify-center text-center px-4 sm:px-6 max-w-4xl mx-auto py-12">
         <motion.div
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+          initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.15 }}
           className="flex flex-col items-center"

@@ -2,7 +2,6 @@ import React, { useState, useRef } from 'react';
 import {
   motion,
   AnimatePresence,
-  useReducedMotion,
   useMotionValue,
   useAnimationFrame,
   useTransform,
@@ -12,7 +11,6 @@ import { ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
 import { PLATTER_DISHES } from '../data/showcaseData';
 
 export const SignaturePlatter: React.FC = () => {
-  const shouldReduceMotion = useReducedMotion();
   const [activeIndex, setActiveIndex] = useState(0);
   const [isInteracting, setIsInteracting] = useState(false);
   const touchStartX = useRef<number | null>(null);
@@ -25,9 +23,9 @@ export const SignaturePlatter: React.FC = () => {
   const orbitDeg = useMotionValue(0);
   const counterOrbitDeg = useTransform(orbitDeg, (v: number) => -v);
 
-  // Continuously spin the platter unless user is hovering/dragging or reduced motion is set
+  // Continuously spin the platter unless user is hovering/dragging
   useAnimationFrame((_: number, delta: number) => {
-    if (shouldReduceMotion || isInteracting) return;
+    if (isInteracting) return;
     const next = orbitDeg.get() + (delta / 1000) * 10; // 10 deg/sec smooth luxury spin
     orbitDeg.set(next);
   });
@@ -92,9 +90,9 @@ export const SignaturePlatter: React.FC = () => {
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeDish.id}
-                initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+                initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={shouldReduceMotion ? undefined : { opacity: 0, y: -10 }}
+                exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.3 }}
               >
                 <h2
@@ -229,9 +227,9 @@ export const SignaturePlatter: React.FC = () => {
                   key={activeDish.id}
                   src={activeDish.image}
                   alt={activeDish.name}
-                  initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.9 }}
+                  initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  exit={shouldReduceMotion ? undefined : { opacity: 0, scale: 1.06 }}
+                  exit={{ opacity: 0, scale: 1.06 }}
                   transition={{ duration: 0.35 }}
                   className="w-full h-full object-cover rounded-full"
                 />

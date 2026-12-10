@@ -102,6 +102,8 @@ export const FullMenuSection: React.FC = () => {
           <div className="relative flex-1 max-w-md">
             <Search className="w-4 h-4 text-[#9E7B1E] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
+              id="menu-search"
+              name="menu-search"
               type="search"
               value={search}
               onChange={(e) => setSearch(e.target.value)}

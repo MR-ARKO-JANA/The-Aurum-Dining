@@ -137,16 +137,3 @@ body {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-marquee,
-  .animate-spin-slow,
-  .animate-steam-1,
-  .animate-steam-2,
-  .animate-steam-3 {
-    animation: none !important;
-  }
-  html {
-    scroll-behavior: auto;
-  }
-}

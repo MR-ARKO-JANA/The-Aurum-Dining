@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { AurumEmblem } from './AurumEmblem';
 
 interface IntroRevealProps {
@@ -7,7 +7,6 @@ interface IntroRevealProps {
 }
 
 export const IntroReveal: React.FC<IntroRevealProps> = ({ onComplete }) => {
-  const shouldReduceMotion = useReducedMotion();
   const [visible, setVisible] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
     return sessionStorage.getItem('aurum_intro_seen') !== '1';
@@ -22,10 +21,6 @@ export const IntroReveal: React.FC<IntroRevealProps> = ({ onComplete }) => {
 
   useEffect(() => {
     if (!visible) return;
-    if (shouldReduceMotion) {
-      const quickTimer = window.setTimeout(handleDismiss, 350);
-      return () => window.clearTimeout(quickTimer);
-    }
 
     const burstTimer = window.setTimeout(() => setBurst(true), 1350);
     const endTimer = window.setTimeout(handleDismiss, 2150);
@@ -34,7 +29,7 @@ export const IntroReveal: React.FC<IntroRevealProps> = ({ onComplete }) => {
       window.clearTimeout(burstTimer);
       window.clearTimeout(endTimer);
     };
-  }, [visible, shouldReduceMotion]);
+  }, [visible]);
 
   return (
     <AnimatePresence>

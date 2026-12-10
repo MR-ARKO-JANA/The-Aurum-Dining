@@ -14,7 +14,7 @@ import { ScrollProgressAndWhatsApp } from './components/ScrollProgressAndWhatsAp
 
 export function App() {
   return (
-    <MotionConfig reducedMotion="user">
+    <MotionConfig reducedMotion="never">
       <div className="min-h-screen bg-[#0D0B0A] text-[#F9F4EB] overflow-x-hidden">
         <IntroReveal />
         <Navbar />
