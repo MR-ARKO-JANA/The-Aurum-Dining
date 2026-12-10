@@ -1,32 +1,9 @@
-import React, { useRef, useState } from 'react';
-import { Play, Pause, Film, Phone, MessageCircle } from 'lucide-react';
+import React, { useState } from 'react';
+import { Film, Phone, MessageCircle } from 'lucide-react';
 import { CONTACT } from '../data/showcaseData';
 
 export const OurStoryFilm: React.FC = () => {
-  const videoRef = useRef<HTMLVideoElement | null>(null);
-  const [isPlaying, setIsPlaying] = useState(false);
   const [activeReel, setActiveReel] = useState<'cooking' | 'plating'>('cooking');
-
-  const togglePlay = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    if (video.paused) {
-      video.play();
-      setIsPlaying(true);
-    } else {
-      video.pause();
-      setIsPlaying(false);
-    }
-  };
-
-  const switchReel = (reel: 'cooking' | 'plating') => {
-    setActiveReel(reel);
-    setIsPlaying(false);
-    if (videoRef.current) {
-      videoRef.current.pause();
-      videoRef.current.load();
-    }
-  };
 
   return (
     <section
@@ -84,39 +61,22 @@ export const OurStoryFilm: React.FC = () => {
             <div className="relative rounded-3xl overflow-hidden border border-[#D4AF37]/35 bg-[#0D0B0A] shadow-[0_24px_60px_rgba(0,0,0,0.65)]">
               <div className="aspect-video w-full relative">
                 <video
-                  ref={videoRef}
+                  key={activeReel}
                   src={activeReel === 'cooking' ? '/media/cooking.mp4' : '/media/plating.mp4'}
                   poster={
                     activeReel === 'cooking'
                       ? '/media/hero-ambience-2.png'
                       : '/media/chef-plating.jpg'
                   }
+                  autoPlay
                   playsInline
                   loop
                   muted
-                  onEnded={() => setIsPlaying(false)}
                   className="w-full h-full object-cover"
                 />
 
-                {/* Overlay Play/Pause Control */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0D0B0A]/80 via-transparent to-[#0D0B0A]/25 flex items-center justify-center">
-                  <button
-                    type="button"
-                    onClick={togglePlay}
-                    aria-label={isPlaying ? 'Pause kitchen film' : 'Play kitchen film'}
-                    className={`min-w-[64px] min-h-[64px] rounded-full flex items-center justify-center transition-all border border-[#F5D77F]/70 ${
-                      isPlaying
-                        ? 'bg-[#0D0B0A]/45 text-[#F5D77F] opacity-75 hover:opacity-100'
-                        : 'gold-gradient-bg text-[#0D0B0A] shadow-[0_0_30px_rgba(212,175,55,0.45)] hover:scale-105'
-                    }`}
-                  >
-                    {isPlaying ? (
-                      <Pause className="w-6 h-6" />
-                    ) : (
-                      <Play className="w-6 h-6 ml-0.5" />
-                    )}
-                  </button>
-                </div>
+                {/* Subtle luxury vignette (no play/pause buttons) */}
+                <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-[#0D0B0A]/60 via-transparent to-[#0D0B0A]/20" />
               </div>
 
               {/* Film Switcher Bar */}
@@ -131,7 +91,7 @@ export const OurStoryFilm: React.FC = () => {
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
-                    onClick={() => switchReel('cooking')}
+                    onClick={() => setActiveReel('cooking')}
                     className={`min-h-[36px] px-3 py-1.5 rounded-full text-[11px] font-semibold tracking-wider uppercase transition-colors ${
                       activeReel === 'cooking'
                         ? 'gold-gradient-bg text-[#0D0B0A]'
@@ -142,7 +102,7 @@ export const OurStoryFilm: React.FC = () => {
                   </button>
                   <button
                     type="button"
-                    onClick={() => switchReel('plating')}
+                    onClick={() => setActiveReel('plating')}
                     className={`min-h-[36px] px-3 py-1.5 rounded-full text-[11px] font-semibold tracking-wider uppercase transition-colors ${
                       activeReel === 'plating'
                         ? 'gold-gradient-bg text-[#0D0B0A]'
