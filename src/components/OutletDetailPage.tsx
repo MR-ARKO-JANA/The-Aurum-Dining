@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { OutletInfo, OUTLETS } from '../data/outletsData';
 import { AurumEmblem } from './AurumEmblem';
+import { FullMenuSection } from './FullMenuSection';
 
 interface OutletDetailPageProps {
   outlet: OutletInfo;
@@ -283,6 +284,9 @@ export const OutletDetailPage: React.FC<OutletDetailPageProps> = ({
           </div>
         </div>
       </section>
+
+      {/* Curated Gastronomy • INR (₹) Royal Menu & Prices inside the Outlet View */}
+      <FullMenuSection />
 
       {/* Outlet Footer with Links to Other Branches */}
       <footer className="bg-[#0D0B0A] border-t border-[#D4AF37]/25 py-10">

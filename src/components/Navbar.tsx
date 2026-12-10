@@ -7,8 +7,7 @@ import { CONTACT } from '../data/showcaseData';
 const NAV_LINKS = [
   { label: 'Signature Platter', href: '#signature-platter' },
   { label: 'Our Story', href: '#our-story' },
-  { label: 'Full Menu', href: '#full-menu' },
-  { label: 'Ambience', href: '#ambience' },
+  { label: 'Outlets', href: '#ambience' },
   { label: 'FAQ', href: '#faq' },
   { label: 'Contact', href: '#contact' },
 ];

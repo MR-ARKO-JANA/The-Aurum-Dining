@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Sparkles, MessageCircle, ArrowDown } from 'lucide-react';
+import { Sparkles, Phone, ArrowDown } from 'lucide-react';
 import { AurumEmblem } from './AurumEmblem';
 import { CONTACT, MARQUEE_ITEMS } from '../data/showcaseData';
 
@@ -63,20 +63,18 @@ export const HeroSection: React.FC = () => {
 
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5 w-full sm:w-auto">
             <a
-              href="#full-menu"
+              href="#ambience"
               className="w-full sm:w-auto min-h-[48px] px-7 py-3 rounded-full gold-gradient-bg text-[#0D0B0A] font-semibold text-sm tracking-wide inline-flex items-center justify-center gap-2 shadow-[0_10px_30px_rgba(212,175,55,0.3)] hover:brightness-110 transition-all"
             >
-              <span>Explore Royal Menu</span>
+              <span>Explore Our Outlets</span>
               <ArrowDown className="w-4 h-4" />
             </a>
             <a
-              href={CONTACT.whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={CONTACT.telHref}
               className="w-full sm:w-auto min-h-[48px] px-7 py-3 rounded-full border border-[#D4AF37]/55 bg-[#181412]/85 text-[#F5D77F] font-semibold text-sm tracking-wide inline-flex items-center justify-center gap-2 hover:bg-[#D4AF37]/15 transition-colors"
             >
-              <MessageCircle className="w-4 h-4 text-[#E07A2B]" />
-              <span>WhatsApp Inquiry</span>
+              <Phone className="w-4 h-4 text-[#E07A2B]" />
+              <span>Call: {CONTACT.phoneRaw}</span>
             </a>
           </div>
         </motion.div>

@@ -54,8 +54,6 @@ export const CONTACT = {
   phoneDisplay: '+91 9903249799',
   phoneRaw: '9903249799',
   telHref: 'tel:+919903249799',
-  whatsappHref:
-    'https://wa.me/919903249799?text=Hello%20The%20Aurum%20Dining%2C%20I%20would%20like%20to%20inquire%20about%20dining%20or%20catering.',
   address: 'New Town Action Area II, Kolkata, West Bengal',
   mapsHref:
     'https://www.google.com/maps/search/?api=1&query=New+Town+Action+Area+II+Kolkata',
@@ -215,8 +213,8 @@ export const CULINARY_STAGES: CulinaryStage[] = [
     title: 'Celebrations on The Lay Lawn',
     description:
       'From intimate candlelit dinners to grand milestone banquets under the open sky, every table is curated with multi-cuisine abundance and seamless service.',
-    ctaText: 'View Full Menu',
-    ctaHref: '#full-menu',
+    ctaText: 'Explore Outlets',
+    ctaHref: '#ambience',
     image: '/media/banquet-toast.jpg',
     accentNote: 'Fine Dining & Bespoke Catering',
   },
@@ -333,7 +331,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: 'How do I reserve a table or inquire about private dining?',
     answer:
-      'We keep reservations personal and effortless—simply call us directly at +91 9903249799 or message us on WhatsApp with your preferred date, time, and party size.',
+      'We keep reservations personal and effortless—simply call us directly at +91 9903249799 with your preferred date, time, and party size.',
   },
   {
     question: 'Do you offer vegetarian and Jain-friendly options?',

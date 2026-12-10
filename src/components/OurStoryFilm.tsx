@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Film, Phone, MessageCircle } from 'lucide-react';
+import { Film, Phone, ArrowDown } from 'lucide-react';
 import { CONTACT } from '../data/showcaseData';
 
 export const OurStoryFilm: React.FC = () => {
@@ -45,13 +45,11 @@ export const OurStoryFilm: React.FC = () => {
                 <span>Call {CONTACT.phoneRaw}</span>
               </a>
               <a
-                href={CONTACT.whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
+                href="#ambience"
                 className="min-h-[44px] px-5 py-2.5 rounded-full border border-[#D4AF37]/45 text-[#F5D77F] text-xs font-semibold tracking-wider uppercase inline-flex items-center gap-2 hover:bg-[#D4AF37]/15 transition-colors"
               >
-                <MessageCircle className="w-3.5 h-3.5" />
-                <span>Inquire on WhatsApp</span>
+                <ArrowDown className="w-3.5 h-3.5" />
+                <span>Explore Outlets</span>
               </a>
             </div>
           </div>

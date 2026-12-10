@@ -7,7 +7,6 @@ import { SignaturePlatter } from './components/SignaturePlatter';
 import { FourMoments } from './components/FourMoments';
 import { FlameBestSellers } from './components/FlameBestSellers';
 import { OurStoryFilm } from './components/OurStoryFilm';
-import { FullMenuSection } from './components/FullMenuSection';
 import { AmbienceCatering } from './components/AmbienceCatering';
 import { FaqSection } from './components/FaqSection';
 import { LuxuryFooter } from './components/LuxuryFooter';
@@ -68,7 +67,6 @@ export function App() {
             <FourMoments />
             <FlameBestSellers />
             <OurStoryFilm />
-            <FullMenuSection />
             <AmbienceCatering onSelectOutlet={handleSelectOutlet} />
             <FaqSection />
           </main>

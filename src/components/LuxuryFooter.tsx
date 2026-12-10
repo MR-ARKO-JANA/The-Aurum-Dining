@@ -1,5 +1,5 @@
 import React from 'react';
-import { MapPin, Phone, MessageCircle, Clock, Navigation } from 'lucide-react';
+import { MapPin, Phone, Clock, Navigation } from 'lucide-react';
 import { AurumEmblem } from './AurumEmblem';
 import { CONTACT } from '../data/showcaseData';
 
@@ -68,15 +68,6 @@ export const LuxuryFooter: React.FC = () => {
             >
               <Phone className="w-4 h-4" />
               <span>Call {CONTACT.phoneRaw}</span>
-            </a>
-            <a
-              href={CONTACT.whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="min-h-[44px] px-5 py-2.5 rounded-full border border-[#D4AF37]/50 text-[#F5D77F] text-xs font-semibold tracking-wider uppercase inline-flex items-center justify-center gap-2 hover:bg-[#D4AF37]/15 transition-colors"
-            >
-              <MessageCircle className="w-4 h-4 text-[#E07A2B]" />
-              <span>WhatsApp Us</span>
             </a>
             <a
               href={CONTACT.mapsHref}
