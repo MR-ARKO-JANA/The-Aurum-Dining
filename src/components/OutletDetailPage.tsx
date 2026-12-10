@@ -4,6 +4,7 @@ import {
   ArrowLeft,
   Clock,
   MapPin,
+  Navigation,
   Phone,
   Sparkles,
   X,
@@ -130,7 +131,27 @@ export const OutletDetailPage: React.FC<OutletDetailPageProps> = ({
                 {outlet.phone}
               </a>
             </p>
-            <p className="text-xs text-[#F9F4EB]/55 pt-1">{outlet.directionsNote}</p>
+            <div className="pt-2">
+              <div className="rounded-xl overflow-hidden border border-[#D4AF37]/30 aspect-[16/9] bg-[#0D0B0A]">
+                <iframe
+                  title={`${outlet.name} — ${outlet.area} Google Map`}
+                  src={outlet.mapEmbedUrl}
+                  className="w-full h-full border-0"
+                  allowFullScreen
+                  loading="lazy"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                />
+              </div>
+              <a
+                href={outlet.mapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 w-full min-h-[44px] px-4 py-2 rounded-full gold-gradient-bg text-[#0D0B0A] text-xs font-bold tracking-wider uppercase inline-flex items-center justify-center gap-2 hover:brightness-110 transition-all"
+              >
+                <Navigation className="w-3.5 h-3.5" />
+                <span>Open in Google Maps</span>
+              </a>
+            </div>
           </div>
 
           <div className="lg:col-span-7 aurum-card rounded-2xl p-6 flex flex-col justify-between gap-4">

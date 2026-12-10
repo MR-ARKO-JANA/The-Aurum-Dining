@@ -25,7 +25,8 @@ export interface OutletInfo {
   established: string;
   hours: string;
   phone: string;
-  directionsNote: string;
+  mapUrl: string;
+  mapEmbedUrl: string;
   ambienceSummary: string;
   cateringSummary: string;
   capacityLabel: string;
@@ -101,7 +102,9 @@ export const OUTLETS: OutletInfo[] = [
     established: '2016',
     hours: 'Daily: 12:00 PM - 10:30 PM',
     phone: '+91 00000 00001',
-    directionsNote: 'Directions: disabled until real map URL is supplied.',
+    mapUrl: 'https://maps.app.goo.gl/QniQn7JXxnoCX2bB8',
+    mapEmbedUrl:
+      'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3559.966330609879!2d88.3524516!3d22.552567899999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a02770ff864051d%3A0x8a6420fd609c8747!2sPeter%20Cat!5e1!3m2!1sen!2sin!4v1796927740649!5m2!1sen!2sin',
     ambienceSummary:
       'Warm cane pendant lighting, emerald velvet seating, and lotus bas-relief artistry create a refined indoor sanctuary for family dinners and corporate hosting.',
     cateringSummary:
@@ -143,7 +146,9 @@ export const OUTLETS: OutletInfo[] = [
     established: '2020',
     hours: 'Daily: 11:30 AM - 10:00 PM',
     phone: '+91 00000 00002',
-    directionsNote: 'Directions: disabled until real map URL is supplied.',
+    mapUrl: 'https://maps.app.goo.gl/8BGkZBfe8H3pE4xT7',
+    mapEmbedUrl:
+      'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3560.880388008502!2d88.3562142!3d22.5171173!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a0277b98edfcc31%3A0xccd63d5881236813!2sKolkata%20Rajbari!5e1!3m2!1sen!2sin!4v1796927674731!5m2!1sen!2sin',
     ambienceSummary:
       'Surrounded by lush greenery, our open-air garden pavilion and relaxed dining hall transition effortlessly from daytime team lunches to starlit dinners.',
     cateringSummary:
@@ -185,7 +190,9 @@ export const OUTLETS: OutletInfo[] = [
     established: '2023',
     hours: 'Daily: 12:00 PM - 11:00 PM',
     phone: '+91 00000 00003',
-    directionsNote: 'Directions: disabled until real map URL is supplied.',
+    mapUrl: 'https://maps.app.goo.gl/Z91sHxVittyvSYfr9',
+    mapEmbedUrl:
+      'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3560.9142857516335!2d88.3541197!3d22.5158016!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a02714abb9a5c65%3A0xd975c5ae67c932c4!2sScoody!5e1!3m2!1sen!2sin!4v1796927600111!5m2!1sen!2sin',
     ambienceSummary:
       'A contemporary South Kolkata dining room celebrating leisurely Bengali hospitality, warm brass accents, and curated family seating.',
     cateringSummary:
