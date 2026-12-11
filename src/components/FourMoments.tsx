@@ -192,19 +192,36 @@ export const FourMoments: React.FC = () => {
                 </motion.div>
             </>
 
-            {/* Framed Stage Image with Fire-Flame Transition Wipe */}
+            {/* Framed Stage Visual (Video or Image) with Fire-Flame Transition Wipe */}
             <div className="relative w-full max-w-xl aspect-[4/3] rounded-3xl overflow-hidden border border-[#D4AF37]/35 shadow-[0_24px_60px_rgba(0,0,0,0.65)] bg-[#181412]">
               <AnimatePresence mode="wait">
-                <motion.img
-                  key={current.id}
-                  src={current.image}
-                  alt={current.title}
-                  initial={{ opacity: 0, scale: 1.05 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.45 }}
-                  className="w-full h-full object-cover will-change-transform"
-                />
+                {current.video ? (
+                  <motion.video
+                    key={current.id}
+                    src={current.video}
+                    poster={current.image}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    initial={{ opacity: 0, scale: 1.03 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.45 }}
+                    className="w-full h-full object-cover will-change-transform"
+                  />
+                ) : (
+                  <motion.img
+                    key={current.id}
+                    src={current.image}
+                    alt={current.title}
+                    initial={{ opacity: 0, scale: 1.05 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.45 }}
+                    className="w-full h-full object-cover will-change-transform"
+                  />
+                )}
               </AnimatePresence>
 
               {/* Golden-Amber Fire Flame Wipe on Stage Change */}
@@ -223,7 +240,7 @@ export const FourMoments: React.FC = () => {
                 className="absolute inset-0 pointer-events-none"
                 style={{
                   background:
-                    'linear-gradient(180deg, rgba(13,11,10,0.08) 0%, rgba(13,11,10,0.65) 100%)',
+                    'linear-gradient(180deg, rgba(13,11,10,0) 60%, rgba(13,11,10,0.55) 100%)',
                 }}
               />
               <div className="absolute bottom-4 left-5 right-5 flex items-center justify-between text-xs text-[#F9F4EB]/90">

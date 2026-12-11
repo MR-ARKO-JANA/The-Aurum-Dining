@@ -19,6 +19,7 @@ export interface CulinaryStage {
   ctaText: string;
   ctaHref: string;
   image: string;
+  video?: string;
   accentNote: string;
 }
 
@@ -180,6 +181,7 @@ export const CULINARY_STAGES: CulinaryStage[] = [
     ctaText: 'Explore Ambience',
     ctaHref: '#ambience',
     image: '/media/hero-ambience-1.png',
+    video: '/media/arrival-ambience.mp4',
     accentNote: 'Sanctuary of Warm Hospitality',
   },
   {
