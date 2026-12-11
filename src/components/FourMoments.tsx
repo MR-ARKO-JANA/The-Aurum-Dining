@@ -192,36 +192,23 @@ export const FourMoments: React.FC = () => {
                 </motion.div>
             </>
 
-            {/* Framed Stage Visual (Video or Image) with Fire-Flame Transition Wipe */}
+            {/* Framed Stage Video Only with Fire-Flame Transition Wipe */}
             <div className="relative w-full max-w-xl aspect-[4/3] rounded-3xl overflow-hidden border border-[#D4AF37]/35 shadow-[0_24px_60px_rgba(0,0,0,0.65)] bg-[#181412]">
               <AnimatePresence mode="wait">
-                {current.video ? (
-                  <motion.video
-                    key={current.id}
-                    src={current.video}
-                    poster={current.image}
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    initial={{ opacity: 0, scale: 1.03 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.45 }}
-                    className="w-full h-full object-cover will-change-transform"
-                  />
-                ) : (
-                  <motion.img
-                    key={current.id}
-                    src={current.image}
-                    alt={current.title}
-                    initial={{ opacity: 0, scale: 1.05 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.45 }}
-                    className="w-full h-full object-cover will-change-transform"
-                  />
-                )}
+                <motion.video
+                  key={current.id}
+                  src={current.video}
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  preload="auto"
+                  initial={{ opacity: 0, scale: 1.03 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.45 }}
+                  className="w-full h-full object-cover will-change-transform"
+                />
               </AnimatePresence>
 
               {/* Golden-Amber Fire Flame Wipe on Stage Change */}

@@ -18,8 +18,7 @@ export interface CulinaryStage {
   description: string;
   ctaText: string;
   ctaHref: string;
-  image: string;
-  video?: string;
+  video: string;
   accentNote: string;
 }
 
@@ -180,7 +179,6 @@ export const CULINARY_STAGES: CulinaryStage[] = [
       'Step beneath woven cane lanterns and lotus-carved sandstone into New Town’s most intimate dining sanctuary—where amber light sets the mood before the first course arrives.',
     ctaText: 'Explore Ambience',
     ctaHref: '#ambience',
-    image: '/media/hero-ambience-1.png',
     video: '/media/arrival-ambience.mp4',
     accentNote: 'Sanctuary of Warm Hospitality',
   },
@@ -193,7 +191,6 @@ export const CULINARY_STAGES: CulinaryStage[] = [
       'Whole star anise, cinnamon bark, dry red chillies, bay leaf, and green cardamom bloom in seasoned cast iron and glowing charcoal—infusing every kebab and wok toss with unmistakable aroma.',
     ctaText: 'See Flame Best-Sellers',
     ctaHref: '#best-sellers',
-    image: '/media/signature-3.jpg',
     video: '/media/charcoal-spices.mp4',
     accentNote: 'Live Charcoal & Whole Spices',
   },
@@ -206,7 +203,6 @@ export const CULINARY_STAGES: CulinaryStage[] = [
       'Silky gravies, saffron reductions, and hand-picked microgreens are finished tableside and at the pass—balancing heritage richness with contemporary finesse.',
     ctaText: 'Watch Kitchen Film',
     ctaHref: '#our-story',
-    image: '/media/chef-plating.jpg',
     video: '/media/kitchen-finishing.mp4',
     accentNote: 'Chef’s Finishing Touch',
   },
@@ -219,7 +215,6 @@ export const CULINARY_STAGES: CulinaryStage[] = [
       'From intimate candlelit dinners to grand milestone banquets under the open sky, every table is curated with multi-cuisine abundance and seamless service.',
     ctaText: 'Explore Outlets',
     ctaHref: '#ambience',
-    image: '/media/banquet-toast.jpg',
     video: '/media/outlets-feast.mp4',
     accentNote: 'Fine Dining & Bespoke Catering',
   },
