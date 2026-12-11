@@ -194,6 +194,7 @@ export const CULINARY_STAGES: CulinaryStage[] = [
     ctaText: 'See Flame Best-Sellers',
     ctaHref: '#best-sellers',
     image: '/media/signature-3.jpg',
+    video: '/media/charcoal-spices.mp4',
     accentNote: 'Live Charcoal & Whole Spices',
   },
   {
@@ -206,6 +207,7 @@ export const CULINARY_STAGES: CulinaryStage[] = [
     ctaText: 'Watch Kitchen Film',
     ctaHref: '#our-story',
     image: '/media/chef-plating.jpg',
+    video: '/media/kitchen-finishing.mp4',
     accentNote: 'Chef’s Finishing Touch',
   },
   {
@@ -218,6 +220,7 @@ export const CULINARY_STAGES: CulinaryStage[] = [
     ctaText: 'Explore Outlets',
     ctaHref: '#ambience',
     image: '/media/banquet-toast.jpg',
+    video: '/media/outlets-feast.mp4',
     accentNote: 'Fine Dining & Bespoke Catering',
   },
 ];
