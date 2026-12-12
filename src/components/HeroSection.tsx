@@ -54,7 +54,7 @@ export const HeroSection: React.FC = () => {
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#D4AF37]/45 bg-[#181412]/80 backdrop-blur-sm mb-5">
             <Sparkles className="w-3.5 h-3.5 text-[#F5D77F]" />
             <span className="text-[11px] sm:text-xs font-medium tracking-[0.16em] uppercase text-[#F5D77F]">
-              New Town Action Area II • Restaurant &amp; Bespoke Caterers
+              Where Every Bite Becomes a Beautiful Memory
             </span>
           </div>
 
