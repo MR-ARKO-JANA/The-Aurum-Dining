@@ -38,12 +38,16 @@ export const OutletDetailPage: React.FC<OutletDetailPageProps> = ({
 }) => {
   const [showOffer, setShowOffer] = useState(false);
   const [galleryIdx, setGalleryIdx] = useState(0);
+  const [prevGalleryIdx, setPrevGalleryIdx] = useState(0);
 
-  // Continuously cycle through the 8 outlet gallery photos one by one
+  // Continuously cycle through the 8 outlet gallery photos with zero black gap
   useEffect(() => {
     const timer = window.setInterval(() => {
-      setGalleryIdx((prev) => (prev + 1) % OUTLET_GALLERY.length);
-    }, 2800);
+      setGalleryIdx((prev) => {
+        setPrevGalleryIdx(prev);
+        return (prev + 1) % OUTLET_GALLERY.length;
+      });
+    }, 3000);
     return () => window.clearInterval(timer);
   }, []);
 
@@ -318,26 +322,33 @@ export const OutletDetailPage: React.FC<OutletDetailPageProps> = ({
             </div>
             <div className="lg:col-span-6">
               <div className="relative aspect-[16/10] rounded-2xl overflow-hidden border border-[#DBC9AD] bg-[#181412]">
-                <AnimatePresence mode="wait">
-                  <motion.img
-                    key={OUTLET_GALLERY[galleryIdx]}
-                    src={OUTLET_GALLERY[galleryIdx]}
-                    alt={`${outlet.name} — ${outlet.area} gallery ${galleryIdx + 1}`}
-                    initial={{ opacity: 0, scale: 1.03 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.55 }}
-                    className="w-full h-full object-cover will-change-transform"
-                  />
-                </AnimatePresence>
-                <div className="absolute bottom-3 inset-x-0 flex justify-center gap-1.5 pointer-events-none">
+                {OUTLET_GALLERY.map((src, idx) => {
+                  const isActive = idx === galleryIdx;
+                  const isPrev = idx === prevGalleryIdx && idx !== galleryIdx;
+                  return (
+                    <img
+                      key={src}
+                      src={src}
+                      alt={`${outlet.name} — ${outlet.area} gallery ${idx + 1}`}
+                      loading="eager"
+                      className={`absolute inset-0 w-full h-full object-cover transition-all duration-700 ease-out will-change-transform ${
+                        isActive
+                          ? 'opacity-100 scale-100 translate-x-0 z-10'
+                          : isPrev
+                          ? 'opacity-100 scale-[1.04] -translate-x-6 z-0'
+                          : 'opacity-0 scale-105 translate-x-6 z-0 pointer-events-none'
+                      }`}
+                    />
+                  );
+                })}
+                <div className="absolute bottom-3 inset-x-0 z-20 flex justify-center gap-1.5 pointer-events-none">
                   {OUTLET_GALLERY.map((src, idx) => (
                     <span
                       key={src}
                       className={`h-1.5 rounded-full transition-all duration-300 ${
                         idx === galleryIdx
                           ? 'w-5 bg-[#F5D77F]'
-                          : 'w-1.5 bg-white/50'
+                          : 'w-1.5 bg-white/60'
                       }`}
                     />
                   ))}
