@@ -1,17 +1,56 @@
-import React, { useMemo, useState } from 'react';
-import { Search, Sparkles, UtensilsCrossed } from 'lucide-react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Search, Sparkles, X } from 'lucide-react';
 import {
   MENU_EDITIONS,
   MENU_ITEMS,
   MenuEditionId,
   DietaryType,
+  MenuItem,
 } from '../data/menuData';
+
+const CATEGORY_FALLBACK_IMAGE: Record<string, string> = {
+  Soup: '/media/signature-8.jpg',
+  Salad: '/media/dishes/dish-salad-mezze.jpg',
+  'European Starters': '/media/dishes/dish-salad-mezze.jpg',
+  'European Mains': '/media/dishes/dish-pasta-european.jpg',
+  'Thin Crusted Pizza': '/media/dishes/dish-pizza-gourmet.jpg',
+  'Awadhi Cuisine Bhatti': '/media/dishes/dish-awadhi-kebab.jpg',
+  'Oriental Starter': '/media/dishes/dish-oriental-paneer.jpg',
+  'Oriental Mains': '/media/dishes/dish-oriental-paneer.jpg',
+  'Rice / Noodles / Curry': '/media/dishes/dish-fried-rice-curry.jpg',
+  'Non-Veg Speciality & Mains': '/media/dishes/dish-indian-curry-nv.jpg',
+  'Vegetarian Mains': '/media/dishes/dish-paneer-veg.jpg',
+  Lentils: '/media/dishes/dish-paneer-veg.jpg',
+  'Biryani & Pulao': '/media/dishes/dish-biryani.jpg',
+  'Accompaniments & Bread': '/media/dishes/dish-tandoori-bread.jpg',
+  Dessert: '/media/dishes/dish-dessert.jpg',
+};
+
+function getDishImage(item: MenuItem): string {
+  return item.image ?? CATEGORY_FALLBACK_IMAGE[item.category] ?? '/media/chef-plating.jpg';
+}
 
 export const FullMenuSection: React.FC = () => {
   const [edition, setEdition] = useState<MenuEditionId>('descriptive');
   const [search, setSearch] = useState('');
   const [dietFilter, setDietFilter] = useState<'All' | DietaryType>('All');
   const [activeCategory, setActiveCategory] = useState<string>('All');
+  const [selectedDish, setSelectedDish] = useState<MenuItem | null>(null);
+
+  useEffect(() => {
+    if (!selectedDish) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelectedDish(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [selectedDish]);
 
   const editionItems = useMemo(
     () => MENU_ITEMS.filter((item) => item.edition === edition),
@@ -64,7 +103,7 @@ export const FullMenuSection: React.FC = () => {
             </h2>
             {currentEditionMeta && (
               <p className="mt-1.5 text-sm text-[#181412]/70">
-                {currentEditionMeta.subtitle}
+                {currentEditionMeta.subtitle} • Tap any dish to view details
               </p>
             )}
           </div>
@@ -141,7 +180,7 @@ export const FullMenuSection: React.FC = () => {
         </div>
 
         {/* Sticky Horizontal Category Bar */}
-        <div className="sticky top-[68px] z-20 -mx-4 px-4 sm:mx-0 sm:px-0 py-3 bg-[#F9F4EB]/95 backdrop-blur-sm border-y border-[#D4AF37]/25 mb-8">
+        <div className="sticky top-[64px] z-20 -mx-4 px-4 sm:mx-0 sm:px-0 py-3 bg-[#F9F4EB]/95 backdrop-blur-sm border-y border-[#D4AF37]/25 mb-8">
           <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
             {categories.map((cat) => {
               const active = cat === activeCategory;
@@ -173,73 +212,155 @@ export const FullMenuSection: React.FC = () => {
           </div>
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-            {filteredItems.map((item) => (
-              <article
-                key={item.id}
-                className="rounded-2xl bg-white border border-[#D4AF37]/30 p-4 sm:p-5 flex gap-4 items-start shadow-[0_8px_24px_rgba(13,11,10,0.05)] hover:border-[#9E7B1E]/60 transition-colors"
-              >
-                {/* Thumbnail or Styled Dark-Gold / Warm-Ivory Fallback */}
-                {item.image ? (
+            {filteredItems.map((item) => {
+              const imgSrc = getDishImage(item);
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setSelectedDish(item)}
+                  className="w-full text-left rounded-2xl bg-white border border-[#D4AF37]/30 p-4 sm:p-5 flex gap-4 items-start shadow-[0_8px_24px_rgba(13,11,10,0.05)] hover:border-[#9E7B1E] hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(13,11,10,0.1)] transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
+                >
                   <img
-                    src={item.image}
+                    src={imgSrc}
                     alt={item.name}
                     loading="lazy"
                     className="w-20 h-20 sm:w-24 sm:h-24 rounded-xl object-cover shrink-0 border border-[#D4AF37]/30"
                   />
-                ) : (
-                  <div
-                    className="w-20 h-20 sm:w-24 sm:h-24 rounded-xl shrink-0 border border-[#D4AF37]/40 bg-[#181412] flex flex-col items-center justify-center text-center p-2"
-                    aria-hidden="true"
-                  >
-                    <UtensilsCrossed className="w-5 h-5 text-[#D4AF37] mb-1" />
-                    <span className="text-[9px] font-semibold tracking-widest uppercase text-[#F5D77F]/85 leading-tight">
-                      Aurum Craft
-                    </span>
-                  </div>
-                )}
 
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <span
-                          className={`inline-flex items-center gap-1 text-[10px] font-bold tracking-wider uppercase px-2 py-0.5 rounded-full ${
-                            item.dietary === 'Veg'
-                              ? 'bg-emerald-50 text-emerald-800 border border-emerald-300'
-                              : 'bg-rose-50 text-[#C84B31] border border-[#C84B31]/30'
-                          }`}
-                        >
-                          {item.dietary}
-                        </span>
-                        {item.isSignature && (
-                          <span className="inline-flex items-center gap-1 text-[10px] font-bold tracking-wider uppercase px-2 py-0.5 rounded-full bg-[#F9F4EB] text-[#9E7B1E] border border-[#D4AF37]/50">
-                            <Sparkles className="w-2.5 h-2.5" />
-                            <span>Signature</span>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <span
+                            className={`inline-flex items-center gap-1 text-[10px] font-bold tracking-wider uppercase px-2 py-0.5 rounded-full ${
+                              item.dietary === 'Veg'
+                                ? 'bg-emerald-50 text-emerald-800 border border-emerald-300'
+                                : 'bg-rose-50 text-[#C84B31] border border-[#C84B31]/30'
+                            }`}
+                          >
+                            {item.dietary}
                           </span>
-                        )}
+                          {item.isSignature && (
+                            <span className="inline-flex items-center gap-1 text-[10px] font-bold tracking-wider uppercase px-2 py-0.5 rounded-full bg-[#F9F4EB] text-[#9E7B1E] border border-[#D4AF37]/50">
+                              <Sparkles className="w-2.5 h-2.5" />
+                              <span>Signature</span>
+                            </span>
+                          )}
+                        </div>
+                        <h3 className="font-display text-lg font-semibold text-[#0D0B0A] mt-1.5 leading-snug">
+                          {item.name}
+                        </h3>
                       </div>
-                      <h3 className="font-display text-lg font-semibold text-[#0D0B0A] mt-1.5 leading-snug">
-                        {item.name}
-                      </h3>
+
+                      <span className="font-display text-base sm:text-lg font-bold text-[#9E7B1E] shrink-0 text-right">
+                        {item.priceLabel ?? `₹${item.price}`}
+                      </span>
                     </div>
 
-                    <span className="font-display text-base sm:text-lg font-bold text-[#9E7B1E] shrink-0 text-right">
-                      {item.priceLabel ?? `₹${item.price}`}
-                    </span>
+                    <p className="mt-1.5 text-xs sm:text-sm text-[#181412]/75 leading-relaxed line-clamp-2">
+                      {item.description}
+                    </p>
+                    <p className="mt-2 text-[10px] font-semibold tracking-[0.16em] uppercase text-[#9E7B1E]/80">
+                      {item.category}
+                    </p>
                   </div>
-
-                  <p className="mt-1.5 text-xs sm:text-sm text-[#181412]/75 leading-relaxed">
-                    {item.description}
-                  </p>
-                  <p className="mt-2 text-[10px] font-semibold tracking-[0.16em] uppercase text-[#9E7B1E]/80">
-                    {item.category}
-                  </p>
-                </div>
-              </article>
-            ))}
+                </button>
+              );
+            })}
           </div>
         )}
       </div>
+
+      {/* Dish Detail Pop-up Card */}
+      <AnimatePresence>
+        {selectedDish && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.22 }}
+            onClick={() => setSelectedDish(null)}
+            className="fixed inset-0 z-[95] bg-black/75 backdrop-blur-sm flex items-center justify-center p-5"
+            role="dialog"
+            aria-modal="true"
+            aria-label={selectedDish.name}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.93, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 8 }}
+              transition={{ duration: 0.22 }}
+              onClick={(e: React.MouseEvent) => e.stopPropagation()}
+              className="relative w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-3xl bg-[#FFFAF1] text-[#181412] border border-[#D4AF37]/60 shadow-2xl"
+            >
+              <button
+                type="button"
+                onClick={() => setSelectedDish(null)}
+                aria-label="Close dish details"
+                className="absolute top-3.5 right-3.5 z-10 w-[44px] h-[44px] rounded-full bg-[#0D0B0A]/85 text-[#F5D77F] border border-[#D4AF37]/50 flex items-center justify-center hover:bg-[#D4AF37] hover:text-[#0D0B0A] transition-colors"
+              >
+                <X className="w-5 h-5" />
+              </button>
+
+              <div className="aspect-[4/3] w-full overflow-hidden bg-[#181412]">
+                <img
+                  src={getDishImage(selectedDish)}
+                  alt={selectedDish.name}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+
+              <div className="p-6">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span
+                    className={`inline-flex items-center text-[10px] font-bold tracking-wider uppercase px-2.5 py-0.5 rounded-full ${
+                      selectedDish.dietary === 'Veg'
+                        ? 'bg-emerald-50 text-emerald-800 border border-emerald-300'
+                        : 'bg-rose-50 text-[#C84B31] border border-[#C84B31]/30'
+                    }`}
+                  >
+                    {selectedDish.dietary}
+                  </span>
+                  {selectedDish.isSignature && (
+                    <span className="inline-flex items-center gap-1 text-[10px] font-bold tracking-wider uppercase px-2.5 py-0.5 rounded-full bg-[#F9F4EB] text-[#9E7B1E] border border-[#D4AF37]/50">
+                      <Sparkles className="w-2.5 h-2.5" />
+                      <span>Signature</span>
+                    </span>
+                  )}
+                  <span className="text-[10px] font-semibold tracking-[0.16em] uppercase text-[#9E7B1E]">
+                    {selectedDish.category}
+                  </span>
+                </div>
+
+                <div className="mt-3 flex items-start justify-between gap-4">
+                  <h3 className="font-display text-2xl font-bold text-[#0D0B0A] leading-snug">
+                    {selectedDish.name}
+                  </h3>
+                  <span className="font-display text-xl font-bold text-[#9E7B1E] shrink-0">
+                    {selectedDish.priceLabel ?? `₹${selectedDish.price}`}
+                  </span>
+                </div>
+
+                <p className="mt-3 text-sm text-[#181412]/80 leading-relaxed">
+                  {selectedDish.description}
+                </p>
+
+                <div className="mt-5 pt-4 border-t border-[#D4AF37]/25 flex items-center justify-between text-xs text-[#9E7B1E]">
+                  <span>Available for Dine-In &amp; Bespoke Catering</span>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedDish(null)}
+                    className="font-semibold uppercase tracking-wider hover:underline"
+                  >
+                    Close
+                  </button>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 };
