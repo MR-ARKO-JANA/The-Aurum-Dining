@@ -20,12 +20,32 @@ interface OutletDetailPageProps {
   onSelectOutlet: (slug: OutletInfo['slug']) => void;
 }
 
+const OUTLET_GALLERY = [
+  '/media/gallery-1.png',
+  '/media/gallery-2.png',
+  '/media/gallery-3.jpg',
+  '/media/gallery-4.jpg',
+  '/media/gallery-5.jpg',
+  '/media/gallery-6.jpg',
+  '/media/gallery-7.jpg',
+  '/media/gallery-8.jpg',
+];
+
 export const OutletDetailPage: React.FC<OutletDetailPageProps> = ({
   outlet,
   onBack,
   onSelectOutlet,
 }) => {
   const [showOffer, setShowOffer] = useState(false);
+  const [galleryIdx, setGalleryIdx] = useState(0);
+
+  // Continuously cycle through the 8 outlet gallery photos one by one
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setGalleryIdx((prev) => (prev + 1) % OUTLET_GALLERY.length);
+    }, 2800);
+    return () => window.clearInterval(timer);
+  }, []);
 
   // Show active outlet offer once per outlet per session
   useEffect(() => {
@@ -297,12 +317,31 @@ export const OutletDetailPage: React.FC<OutletDetailPageProps> = ({
               </div>
             </div>
             <div className="lg:col-span-6">
-              <div className="aspect-[16/10] rounded-2xl overflow-hidden border border-[#DBC9AD]">
-                <img
-                  src={outlet.cardImage}
-                  alt={outlet.area}
-                  className="w-full h-full object-cover"
-                />
+              <div className="relative aspect-[16/10] rounded-2xl overflow-hidden border border-[#DBC9AD] bg-[#181412]">
+                <AnimatePresence mode="wait">
+                  <motion.img
+                    key={OUTLET_GALLERY[galleryIdx]}
+                    src={OUTLET_GALLERY[galleryIdx]}
+                    alt={`${outlet.name} — ${outlet.area} gallery ${galleryIdx + 1}`}
+                    initial={{ opacity: 0, scale: 1.03 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.55 }}
+                    className="w-full h-full object-cover will-change-transform"
+                  />
+                </AnimatePresence>
+                <div className="absolute bottom-3 inset-x-0 flex justify-center gap-1.5 pointer-events-none">
+                  {OUTLET_GALLERY.map((src, idx) => (
+                    <span
+                      key={src}
+                      className={`h-1.5 rounded-full transition-all duration-300 ${
+                        idx === galleryIdx
+                          ? 'w-5 bg-[#F5D77F]'
+                          : 'w-1.5 bg-white/50'
+                      }`}
+                    />
+                  ))}
+                </div>
               </div>
             </div>
           </div>
