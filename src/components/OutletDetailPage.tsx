@@ -90,39 +90,31 @@ export const OutletDetailPage: React.FC<OutletDetailPageProps> = ({
         </div>
       </header>
 
-      {/* Branch Hero */}
-      <section className="relative h-[46vh] min-h-[320px] max-h-[480px] w-full overflow-hidden">
+      {/* Branch Hero (Clean Photo, No Text Overlay) */}
+      <section className="relative h-[46vh] min-h-[320px] max-h-[500px] w-full overflow-hidden">
         <img
           src={outlet.heroImage}
           alt={`${outlet.name} — ${outlet.area}`}
-          className="w-full h-full object-cover"
+          className="w-full h-full object-cover object-center"
         />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              'linear-gradient(180deg, rgba(13,11,10,0.45) 0%, rgba(13,11,10,0.88) 100%)',
-          }}
-        />
-        <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
-          {outlet.index === '01' && (
-            <AurumEmblem className="w-16 h-16 mb-3 drop-shadow-[0_0_20px_rgba(212,175,55,0.45)]" />
-          )}
-          <span className="px-3.5 py-1 rounded-full border border-[#D4AF37]/50 bg-[#181412]/80 text-[11px] font-semibold tracking-[0.22em] uppercase text-[#F5D77F] mb-3">
-            Outlet {outlet.index} • Est. {outlet.established}
-          </span>
-          <h1
-            className="font-display font-semibold text-[#F9F4EB]"
-            style={{ fontSize: 'clamp(2rem, 4.8vw, 3.6rem)' }}
-          >
-            {outlet.name}
-          </h1>
-          <p className="mt-1.5 text-sm sm:text-base text-[#F9F4EB]/85">{outlet.area}</p>
-        </div>
       </section>
 
-      {/* Location / Hours / Ambience & Bespoke Catering Details */}
+      {/* Outlet Title + Location / Hours / Ambience & Bespoke Catering Details */}
       <section className="bg-[#181412] border-y border-[#D4AF37]/25 py-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#D4AF37]/20 pb-6">
+          <div>
+            <span className="inline-block px-3.5 py-1 rounded-full border border-[#D4AF37]/50 bg-[#0D0B0A] text-[11px] font-semibold tracking-[0.22em] uppercase text-[#F5D77F] mb-3">
+              Outlet {outlet.index} • Est. {outlet.established}
+            </span>
+            <h1
+              className="font-display font-semibold text-[#F9F4EB]"
+              style={{ fontSize: 'clamp(1.85rem, 4vw, 3rem)' }}
+            >
+              {outlet.name}
+            </h1>
+            <p className="mt-1 text-sm sm:text-base text-[#F5D77F]/85">{outlet.area}</p>
+          </div>
+        </div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div className="lg:col-span-5 aurum-card rounded-2xl p-6 space-y-3">
             <p className="text-[11px] font-semibold tracking-[0.22em] uppercase text-[#D4AF37]">
