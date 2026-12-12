@@ -12,25 +12,24 @@ export const LuxuryFooter: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-12 border-b border-[#D4AF37]/20">
           {/* Brand Summary */}
           <div className="lg:col-span-5 space-y-4">
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3.5">
               <img
                 src="/media/landinglogo.png"
-                alt="The Aurum Dining by The Lay Lawn"
-                className="w-14 h-14 rounded-full object-cover border border-[#D4AF37]/60"
+                alt="The Lay Lawn"
+                className="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover border border-[#D4AF37]/70"
               />
               <div>
                 <h2 className="font-display text-2xl font-semibold gold-gradient-text tracking-wide">
-                  THE AURUM DINING
+                  THE LAY LAWN
                 </h2>
                 <p className="text-xs tracking-[0.24em] uppercase text-[#F9F4EB]/70">
-                  by The Lay Lawn
+                  Restaurant • Café
                 </p>
               </div>
             </div>
             <p className="text-sm text-[#F9F4EB]/75 leading-relaxed max-w-md">
-              An Experience in Elegance &amp; Hospitality. Fine dining restaurant and bespoke
-              caterers serving Royal Bengali, Mughlai, Oriental, and Wood-Fired Continental
-              cuisine in New Town Action Area II, Kolkata.
+              Good Food. Great Ambience. Great Memories. Enjoy delicious food, refreshing
+              ambience, and warm hospitality in New Town Action Area II, Kolkata.
             </p>
           </div>
 
@@ -85,7 +84,7 @@ export const LuxuryFooter: React.FC = () => {
         </div>
 
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#F9F4EB]/55">
-          <p>© {new Date().getFullYear()} The Aurum Dining by The Lay Lawn. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} The Lay Lawn. All rights reserved.</p>
           <p>New Town Action Area II, Kolkata • Showcase Experience</p>
         </div>
       </div>

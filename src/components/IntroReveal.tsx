@@ -89,17 +89,17 @@ export const IntroReveal: React.FC<IntroRevealProps> = ({ onComplete }) => {
           >
             <img
               src="/media/landinglogo.png"
-              alt="The Aurum Dining by The Lay Lawn Logo"
-              className="w-24 h-24 sm:w-28 sm:h-28 mb-5 rounded-full object-cover border-2 border-[#D4AF37]/70 drop-shadow-[0_0_24px_rgba(212,175,55,0.35)]"
+              alt="The Lay Lawn Logo"
+              className="w-32 h-32 sm:w-40 sm:h-40 mb-5 rounded-full object-cover border-2 border-[#D4AF37]/80 drop-shadow-[0_0_28px_rgba(212,175,55,0.45)]"
             />
             <p className="text-[11px] sm:text-xs tracking-[0.38em] uppercase text-[#D4AF37] mb-2">
               New Town Action Area II • Kolkata
             </p>
             <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-wider gold-gradient-text">
-              THE AURUM DINING
+              THE LAY LAWN
             </h2>
-            <p className="mt-1.5 text-xs tracking-[0.26em] uppercase text-[#F9F4EB]/70">
-              by The Lay Lawn
+            <p className="mt-1.5 text-xs tracking-[0.26em] uppercase text-[#F9F4EB]/75">
+              Restaurant • Café
             </p>
           </motion.div>
         </motion.div>

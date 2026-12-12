@@ -34,19 +34,19 @@ export const Navbar: React.FC = () => {
           {/* Brand */}
           <a
             href="#hero"
-            className="flex items-center gap-2.5 min-h-[44px] group shrink-0"
+            className="flex items-center gap-3 min-h-[48px] group shrink-0"
           >
             <img
               src="/media/landinglogo.png"
-              alt="The Aurum Dining by The Lay Lawn"
-              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-cover border border-[#D4AF37]/60 transition-transform duration-300 group-hover:scale-105"
+              alt="The Lay Lawn"
+              className="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover border border-[#D4AF37]/70 shadow-[0_0_14px_rgba(212,175,55,0.25)] transition-transform duration-300 group-hover:scale-105"
             />
             <div className="leading-tight">
-              <span className="block font-display text-sm sm:text-base font-semibold tracking-[0.14em] gold-gradient-text">
-                THE AURUM DINING
+              <span className="block font-display text-base sm:text-lg font-semibold tracking-[0.14em] gold-gradient-text">
+                THE LAY LAWN
               </span>
-              <span className="block text-[10px] tracking-[0.22em] uppercase text-[#F9F4EB]/65">
-                by The Lay Lawn
+              <span className="block text-[10px] tracking-[0.22em] uppercase text-[#F9F4EB]/70">
+                Restaurant • Café
               </span>
             </div>
           </a>
@@ -107,18 +107,18 @@ export const Navbar: React.FC = () => {
             >
               <div>
                 <div className="flex items-center justify-between pb-5 border-b border-[#D4AF37]/20">
-                  <div className="flex items-center gap-2.5">
+                  <div className="flex items-center gap-3">
                     <img
                       src="/media/landinglogo.png"
-                      alt="The Aurum Dining by The Lay Lawn"
-                      className="w-9 h-9 rounded-full object-cover border border-[#D4AF37]/60"
+                      alt="The Lay Lawn"
+                      className="w-11 h-11 rounded-full object-cover border border-[#D4AF37]/70"
                     />
                     <div>
-                      <p className="font-display text-sm font-semibold tracking-wider gold-gradient-text">
-                        THE AURUM DINING
+                      <p className="font-display text-base font-semibold tracking-wider gold-gradient-text">
+                        THE LAY LAWN
                       </p>
-                      <p className="text-[10px] tracking-[0.2em] uppercase text-[#F9F4EB]/60">
-                        by The Lay Lawn
+                      <p className="text-[10px] tracking-[0.2em] uppercase text-[#F9F4EB]/65">
+                        Restaurant • Café
                       </p>
                     </div>
                   </div>
