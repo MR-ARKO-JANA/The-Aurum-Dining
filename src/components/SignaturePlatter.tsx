@@ -177,6 +177,97 @@ export const SignaturePlatter: React.FC = () => {
             <span>Drag, Swipe or Tap Any Dish on the Platter</span>
           </p>
 
+          <div className="relative w-full flex items-center justify-center">
+            {/* Left Side Floating Food Animations (Desktop) */}
+            <div className="hidden lg:flex flex-col justify-between items-start absolute left-2 xl:left-6 inset-y-4 w-48 xl:w-56 pointer-events-none z-10">
+              <motion.div
+                animate={{ y: [-10, 10, -10], rotate: [-2.5, 2.5, -2.5] }}
+                transition={{ duration: 5.4, repeat: Infinity, ease: 'easeInOut' }}
+                className="aurum-card rounded-2xl p-2 shadow-[0_18px_40px_rgba(0,0,0,0.6)] will-change-transform"
+              >
+                <div className="w-36 xl:w-44 aspect-[4/3] rounded-xl overflow-hidden">
+                  <img
+                    src="/media/dishes/dish-awadhi-kebab.jpg"
+                    alt="Awadhi Tandoor Kebabs"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <p className="mt-2 px-1 text-[10px] font-semibold tracking-[0.2em] uppercase text-[#F5D77F]">
+                  Awadhi Bhatti
+                </p>
+              </motion.div>
+
+              <motion.div
+                animate={{ x: [-5, 7, -5] }}
+                transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut' }}
+                className="ml-6 px-3.5 py-2 rounded-full bg-[#181412]/90 border border-[#D4AF37]/40 text-[10px] font-semibold tracking-[0.2em] uppercase text-[#D4AF37] shadow-lg will-change-transform"
+              >
+                ✦ Charcoal &amp; Saffron
+              </motion.div>
+
+              <motion.div
+                animate={{ y: [10, -10, 10], rotate: [2.5, -2.5, 2.5] }}
+                transition={{ duration: 6.1, repeat: Infinity, ease: 'easeInOut' }}
+                className="ml-4 aurum-card rounded-2xl p-2 shadow-[0_18px_40px_rgba(0,0,0,0.6)] will-change-transform"
+              >
+                <div className="w-36 xl:w-44 aspect-[4/3] rounded-xl overflow-hidden">
+                  <img
+                    src="/media/dishes/dish-biryani.jpg"
+                    alt="Lucknowi Saffron Biryani"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <p className="mt-2 px-1 text-[10px] font-semibold tracking-[0.2em] uppercase text-[#F5D77F]">
+                  Royal Biryani
+                </p>
+              </motion.div>
+            </div>
+
+            {/* Right Side Floating Food Animations (Desktop) */}
+            <div className="hidden lg:flex flex-col justify-between items-end absolute right-2 xl:right-6 inset-y-4 w-48 xl:w-56 pointer-events-none z-10">
+              <motion.div
+                animate={{ y: [9, -11, 9], rotate: [2.5, -2.5, 2.5] }}
+                transition={{ duration: 5.8, repeat: Infinity, ease: 'easeInOut' }}
+                className="mr-4 aurum-card rounded-2xl p-2 shadow-[0_18px_40px_rgba(0,0,0,0.6)] will-change-transform"
+              >
+                <div className="w-36 xl:w-44 aspect-[4/3] rounded-xl overflow-hidden">
+                  <img
+                    src="/media/dishes/dish-pizza-gourmet.jpg"
+                    alt="Thin Crusted Gourmet Pizza"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <p className="mt-2 px-1 text-[10px] font-semibold tracking-[0.2em] uppercase text-[#F5D77F] text-right">
+                  Thin-Crust Pizza
+                </p>
+              </motion.div>
+
+              <motion.div
+                animate={{ x: [5, -7, 5] }}
+                transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
+                className="mr-6 px-3.5 py-2 rounded-full bg-[#2B0909]/90 border border-[#E07A2B]/45 text-[10px] font-semibold tracking-[0.2em] uppercase text-[#F5D77F] shadow-lg will-change-transform"
+              >
+                ✦ Coastal Kasundi
+              </motion.div>
+
+              <motion.div
+                animate={{ y: [-11, 9, -11], rotate: [-2.5, 2.5, -2.5] }}
+                transition={{ duration: 5.2, repeat: Infinity, ease: 'easeInOut' }}
+                className="aurum-card rounded-2xl p-2 shadow-[0_18px_40px_rgba(0,0,0,0.6)] will-change-transform"
+              >
+                <div className="w-36 xl:w-44 aspect-[4/3] rounded-xl overflow-hidden">
+                  <img
+                    src="/media/dishes/dish-indian-curry-nv.jpg"
+                    alt="Slow-Cooked Royal Curries"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <p className="mt-2 px-1 text-[10px] font-semibold tracking-[0.2em] uppercase text-[#F5D77F] text-right">
+                  Royal Curries
+                </p>
+              </motion.div>
+            </div>
+
           <div className="relative w-[320px] h-[320px] sm:w-[470px] sm:h-[470px] md:w-[560px] md:h-[560px] flex items-center justify-center">
             {/* Curved Rotating Brand Ring Text (cleanly outside the 8 dishes) */}
             <svg
@@ -289,6 +380,7 @@ export const SignaturePlatter: React.FC = () => {
                 );
               })}
             </motion.div>
+          </div>
           </div>
         </div>
       </div>
