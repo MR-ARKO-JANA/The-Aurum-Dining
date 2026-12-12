@@ -102,9 +102,9 @@ export const OUTLETS: OutletInfo[] = [
     established: '2016',
     hours: 'Daily: 12:00 PM - 10:30 PM',
     phone: '+91 00000 00001',
-    mapUrl: 'https://maps.app.goo.gl/QniQn7JXxnoCX2bB8',
+    mapUrl: 'https://maps.app.goo.gl/FP4dDsmrLWhxh4v4A',
     mapEmbedUrl:
-      'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3559.966330609879!2d88.3524516!3d22.552567899999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a02770ff864051d%3A0x8a6420fd609c8747!2sPeter%20Cat!5e1!3m2!1sen!2sin!4v1796927740649!5m2!1sen!2sin',
+      'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3558.16958487714!2d88.45706919999999!3d22.622099000000002!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39f89fe4b6b0a5c1%3A0x1e0badd84e79fff2!2sTHE%20AURUM%20Dining%20(A%20UNIT%20OF%20BIMRAT%20STORY%20HOSPITALITY%20PVT%20LTD)!5e1!3m2!1sen!2sin!4v1797109393016!5m2!1sen!2sin',
     ambienceSummary:
       'Warm cane pendant lighting, emerald velvet seating, and lotus bas-relief artistry create a refined indoor sanctuary for family dinners and corporate hosting.',
     cateringSummary:

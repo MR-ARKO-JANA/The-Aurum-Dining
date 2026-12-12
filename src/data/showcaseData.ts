@@ -55,8 +55,7 @@ export const CONTACT = {
   phoneRaw: '9903249799',
   telHref: 'tel:+919903249799',
   address: 'New Town Action Area II, Kolkata, West Bengal',
-  mapsHref:
-    'https://www.google.com/maps/search/?api=1&query=New+Town+Action+Area+II+Kolkata',
+  mapsHref: 'https://maps.app.goo.gl/FP4dDsmrLWhxh4v4A',
   hours: '12:00 PM – 11:30 PM • Open All Days',
 };
 
