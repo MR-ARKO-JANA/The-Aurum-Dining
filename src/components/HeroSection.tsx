@@ -18,8 +18,8 @@ export const HeroSection: React.FC = () => {
         className="absolute inset-0 z-0"
       >
         <img
-          src="/media/hero-ambience-1.png"
-          alt="The Aurum Dining luxury interior with warm cane lanterns and velvet seating"
+          src="/media/landingpic.png"
+          alt="The Aurum Dining luxury interior backdrop"
           className="w-full h-full object-cover object-center"
         />
         <div
