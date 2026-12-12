@@ -100,7 +100,7 @@ export const PLATTER_DISHES: PlatterDish[] = [
     name: 'Chingri Macher Malai Curry',
     subtitle: 'চিংড়ি মাছের মালাইকারি',
     cuisine: 'Royal Bengali',
-    price: 675,
+    price: 545,
     dietary: 'Non-Veg',
     description:
       'Succulent prawns simmered gently in fresh coconut cream, whole cardamom, bay leaf, and golden ghee.',
@@ -136,7 +136,7 @@ export const PLATTER_DISHES: PlatterDish[] = [
     name: 'Burrata Pizza',
     subtitle: 'বুরাটা পিৎজা',
     cuisine: 'Wood-Fired Italian',
-    price: 625,
+    price: 395,
     dietary: 'Veg',
     description:
       '48-hour fermented sourdough crust topped with San Marzano tomato sauce, creamy artisanal burrata, and sweet basil.',
@@ -257,8 +257,8 @@ export const FLAME_BEST_SELLERS: FlameBestSeller[] = [
   {
     id: 'flame-burrata-pizza',
     name: 'Wood-Fired Burrata Pizza',
-    subtitle: '48-hour sourdough crust',
-    price: 625,
+    subtitle: 'Thin-crust artisanal burrata',
+    price: 395,
     dietary: 'Veg',
     image: '/media/burrata-pizza.jpg',
     chefNote:

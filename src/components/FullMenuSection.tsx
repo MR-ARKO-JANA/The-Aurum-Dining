@@ -8,7 +8,7 @@ import {
 } from '../data/menuData';
 
 export const FullMenuSection: React.FC = () => {
-  const [edition, setEdition] = useState<MenuEditionId>('edition-3');
+  const [edition, setEdition] = useState<MenuEditionId>('descriptive');
   const [search, setSearch] = useState('');
   const [dietFilter, setDietFilter] = useState<'All' | DietaryType>('All');
   const [activeCategory, setActiveCategory] = useState<string>('All');
@@ -69,32 +69,38 @@ export const FullMenuSection: React.FC = () => {
             )}
           </div>
 
-          {/* Edition Switcher */}
-          <div
-            role="tablist"
-            aria-label="Menu editions"
-            className="flex flex-wrap gap-2 bg-[#EFE6D5] p-1.5 rounded-2xl border border-[#D4AF37]/35"
-          >
-            {MENU_EDITIONS.map((ed) => {
-              const active = ed.id === edition;
-              return (
-                <button
-                  key={ed.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => handleEditionChange(ed.id)}
-                  className={`min-h-[44px] px-4 py-2 rounded-xl text-xs font-semibold tracking-wide transition-all ${
-                    active
-                      ? 'bg-[#0D0B0A] text-[#F5D77F] shadow-md'
-                      : 'text-[#181412]/75 hover:text-[#0D0B0A]'
-                  }`}
-                >
-                  {ed.label}
-                </button>
-              );
-            })}
-          </div>
+          {/* Edition / Menu Header Badge */}
+          {MENU_EDITIONS.length > 1 ? (
+            <div
+              role="tablist"
+              aria-label="Menu editions"
+              className="flex flex-wrap gap-2 bg-[#EFE6D5] p-1.5 rounded-2xl border border-[#D4AF37]/35"
+            >
+              {MENU_EDITIONS.map((ed) => {
+                const active = ed.id === edition;
+                return (
+                  <button
+                    key={ed.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => handleEditionChange(ed.id)}
+                    className={`min-h-[44px] px-4 py-2 rounded-xl text-xs font-semibold tracking-wide transition-all ${
+                      active
+                        ? 'bg-[#0D0B0A] text-[#F5D77F] shadow-md'
+                        : 'text-[#181412]/75 hover:text-[#0D0B0A]'
+                    }`}
+                  >
+                    {ed.label}
+                  </button>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="px-4 py-2.5 rounded-2xl bg-[#0D0B0A] text-[#F5D77F] text-xs font-semibold tracking-wider uppercase border border-[#D4AF37]/40">
+              {currentEditionMeta?.label} • {editionItems.length} Dishes
+            </div>
+          )}
         </div>
 
         {/* Search + Dietary Filter Row */}
@@ -217,8 +223,8 @@ export const FullMenuSection: React.FC = () => {
                       </h3>
                     </div>
 
-                    <span className="font-display text-lg sm:text-xl font-bold text-[#9E7B1E] shrink-0">
-                      ₹{item.price}
+                    <span className="font-display text-base sm:text-lg font-bold text-[#9E7B1E] shrink-0 text-right">
+                      {item.priceLabel ?? `₹${item.price}`}
                     </span>
                   </div>
 
