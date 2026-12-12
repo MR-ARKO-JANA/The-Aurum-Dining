@@ -1,7 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Sparkles, Phone, ArrowDown } from 'lucide-react';
-import { AurumEmblem } from './AurumEmblem';
 import { CONTACT, MARQUEE_ITEMS } from '../data/showcaseData';
 
 export const HeroSection: React.FC = () => {
@@ -39,7 +38,11 @@ export const HeroSection: React.FC = () => {
           transition={{ duration: 0.7, delay: 0.15 }}
           className="flex flex-col items-center"
         >
-          <AurumEmblem className="w-20 h-20 sm:w-24 sm:h-24 mb-5 drop-shadow-[0_0_24px_rgba(212,175,55,0.4)]" />
+          <img
+            src="/media/landinglogo.png"
+            alt="The Aurum Dining by The Lay Lawn"
+            className="w-20 h-20 sm:w-24 sm:h-24 mb-5 rounded-full object-cover border-2 border-[#D4AF37]/70 drop-shadow-[0_0_24px_rgba(212,175,55,0.4)]"
+          />
 
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#D4AF37]/40 bg-[#181412]/80 backdrop-blur-sm mb-5">
             <Sparkles className="w-3.5 h-3.5 text-[#F5D77F]" />

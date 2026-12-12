@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X, Phone, MapPin } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { AurumEmblem } from './AurumEmblem';
 import { CONTACT } from '../data/showcaseData';
 
 const NAV_LINKS = [
@@ -37,7 +36,11 @@ export const Navbar: React.FC = () => {
             href="#hero"
             className="flex items-center gap-2.5 min-h-[44px] group shrink-0"
           >
-            <AurumEmblem className="w-9 h-9 sm:w-10 sm:h-10 transition-transform duration-300 group-hover:scale-105" />
+            <img
+              src="/media/landinglogo.png"
+              alt="The Aurum Dining by The Lay Lawn"
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-cover border border-[#D4AF37]/60 transition-transform duration-300 group-hover:scale-105"
+            />
             <div className="leading-tight">
               <span className="block font-display text-sm sm:text-base font-semibold tracking-[0.14em] gold-gradient-text">
                 THE AURUM DINING
@@ -105,7 +108,11 @@ export const Navbar: React.FC = () => {
               <div>
                 <div className="flex items-center justify-between pb-5 border-b border-[#D4AF37]/20">
                   <div className="flex items-center gap-2.5">
-                    <AurumEmblem className="w-9 h-9" />
+                    <img
+                      src="/media/landinglogo.png"
+                      alt="The Aurum Dining by The Lay Lawn"
+                      className="w-9 h-9 rounded-full object-cover border border-[#D4AF37]/60"
+                    />
                     <div>
                       <p className="font-display text-sm font-semibold tracking-wider gold-gradient-text">
                         THE AURUM DINING

@@ -93,7 +93,7 @@ export const OUTLETS: OutletInfo[] = [
   {
     slug: 'kolkata',
     index: '01',
-    name: 'Kolkata',
+    name: 'The Aurum Dining',
     area: 'Park Street, Kolkata',
     tagline: 'Heritage Fine Dining Hall • 72 Covers',
     cardImage: '/media/hero-ambience-1.png',

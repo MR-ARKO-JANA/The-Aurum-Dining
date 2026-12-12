@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { AurumEmblem } from './AurumEmblem';
 
 interface IntroRevealProps {
   onComplete?: () => void;
@@ -88,7 +87,11 @@ export const IntroReveal: React.FC<IntroRevealProps> = ({ onComplete }) => {
             transition={{ duration: 0.65, ease: 'easeOut' }}
             className="relative z-10 flex flex-col items-center text-center px-6"
           >
-            <AurumEmblem className="w-24 h-24 sm:w-28 sm:h-28 mb-5 drop-shadow-[0_0_24px_rgba(212,175,55,0.35)]" />
+            <img
+              src="/media/landinglogo.png"
+              alt="The Aurum Dining by The Lay Lawn Logo"
+              className="w-24 h-24 sm:w-28 sm:h-28 mb-5 rounded-full object-cover border-2 border-[#D4AF37]/70 drop-shadow-[0_0_24px_rgba(212,175,55,0.35)]"
+            />
             <p className="text-[11px] sm:text-xs tracking-[0.38em] uppercase text-[#D4AF37] mb-2">
               New Town Action Area II • Kolkata
             </p>

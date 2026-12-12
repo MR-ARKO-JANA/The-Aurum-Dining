@@ -74,9 +74,17 @@ export const OutletDetailPage: React.FC<OutletDetailPageProps> = ({
           </button>
 
           <div className="flex items-center gap-2.5">
-            <AurumEmblem className="w-8 h-8" />
+            {outlet.index === '01' ? (
+              <AurumEmblem className="w-9 h-9" />
+            ) : (
+              <img
+                src="/media/landinglogo.png"
+                alt={outlet.name}
+                className="w-9 h-9 rounded-full object-cover border border-[#D4AF37]/60"
+              />
+            )}
             <span className="font-display text-sm sm:text-base font-semibold tracking-wider gold-gradient-text">
-              THE AURUM DINING
+              {outlet.index === '01' ? 'THE AURUM DINING' : outlet.name.toUpperCase()}
             </span>
           </div>
         </div>
@@ -97,6 +105,9 @@ export const OutletDetailPage: React.FC<OutletDetailPageProps> = ({
           }}
         />
         <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
+          {outlet.index === '01' && (
+            <AurumEmblem className="w-16 h-16 mb-3 drop-shadow-[0_0_20px_rgba(212,175,55,0.45)]" />
+          )}
           <span className="px-3.5 py-1 rounded-full border border-[#D4AF37]/50 bg-[#181412]/80 text-[11px] font-semibold tracking-[0.22em] uppercase text-[#F5D77F] mb-3">
             Outlet {outlet.index} • Est. {outlet.established}
           </span>
@@ -104,7 +115,7 @@ export const OutletDetailPage: React.FC<OutletDetailPageProps> = ({
             className="font-display font-semibold text-[#F9F4EB]"
             style={{ fontSize: 'clamp(2rem, 4.8vw, 3.6rem)' }}
           >
-            {outlet.name} <span className="italic gold-gradient-text">Outlet</span>
+            {outlet.name}
           </h1>
           <p className="mt-1.5 text-sm sm:text-base text-[#F9F4EB]/85">{outlet.area}</p>
         </div>

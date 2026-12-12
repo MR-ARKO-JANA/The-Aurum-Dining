@@ -1,6 +1,5 @@
 import React from 'react';
 import { MapPin, Phone, Clock, Navigation } from 'lucide-react';
-import { AurumEmblem } from './AurumEmblem';
 import { CONTACT } from '../data/showcaseData';
 
 export const LuxuryFooter: React.FC = () => {
@@ -14,7 +13,11 @@ export const LuxuryFooter: React.FC = () => {
           {/* Brand Summary */}
           <div className="lg:col-span-5 space-y-4">
             <div className="flex items-center gap-3">
-              <AurumEmblem className="w-14 h-14" />
+              <img
+                src="/media/landinglogo.png"
+                alt="The Aurum Dining by The Lay Lawn"
+                className="w-14 h-14 rounded-full object-cover border border-[#D4AF37]/60"
+              />
               <div>
                 <h2 className="font-display text-2xl font-semibold gold-gradient-text tracking-wide">
                   THE AURUM DINING
