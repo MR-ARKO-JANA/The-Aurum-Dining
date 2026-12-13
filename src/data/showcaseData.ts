@@ -54,7 +54,7 @@ export const CONTACT = {
   phoneDisplay: '+91 9903249799',
   phoneRaw: '9903249799',
   telHref: 'tel:+919903249799',
-  address: 'New Town Action Area II, Kolkata, West Bengal',
+  address: 'Street Number 775, AA II, Action Area IID, Rajarhat, Newtown, West Bengal 700161',
   mapsHref: 'https://maps.app.goo.gl/FP4dDsmrLWhxh4v4A',
   hours: '12:00 PM – 11:30 PM • Open All Days',
 };
@@ -325,7 +325,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: 'Where is The Aurum Dining by The Lay Lawn located?',
     answer:
-      'We are located in New Town Action Area II, Kolkata. Tap "Get Directions" in our Contact section or footer to open our exact pin on Google Maps.',
+      'We are located at Street Number 775, AA II, Action Area IID, Rajarhat, Newtown, West Bengal 700161. Tap "Get Directions" in our Contact section or footer to open our exact pin on Google Maps.',
   },
   {
     question: 'How do I reserve a table or inquire about private dining?',
