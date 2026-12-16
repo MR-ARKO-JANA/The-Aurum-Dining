@@ -71,9 +71,9 @@ export function App() {
             <FaqSection />
           </main>
           <LuxuryFooter />
-          <ScrollProgressAndWhatsApp />
         </div>
       )}
+      <ScrollProgressAndWhatsApp />
     </MotionConfig>
   );
 }
