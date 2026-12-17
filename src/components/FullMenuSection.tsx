@@ -146,7 +146,7 @@ export const FullMenuSection: React.FC = () => {
 
   const filteredItems = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return editionItems.filter((item) => {
+    const matched = editionItems.filter((item) => {
       if (dietFilter !== 'All' && item.dietary !== dietFilter) return false;
       if (activeCategory !== 'All' && item.category !== activeCategory) return false;
       if (!q) return true;
@@ -156,6 +156,30 @@ export const FullMenuSection: React.FC = () => {
         item.category.toLowerCase().includes(q)
       );
     });
+
+    // Assign each item an image (explicit first, then rotating category pool)
+    const catCount: Record<string, number> = {};
+    const withImages = matched.map((item) => {
+      const idx = catCount[item.category] ?? 0;
+      catCount[item.category] = idx + 1;
+      return { item, image: getDishImage(item, idx) };
+    });
+
+    // Place one dish per unique photo at the top; move repeated photos below
+    const seen = new Set<string>();
+    const uniqueTop: typeof withImages = [];
+    const repeatedBottom: typeof withImages = [];
+
+    for (const entry of withImages) {
+      if (!seen.has(entry.image)) {
+        seen.add(entry.image);
+        uniqueTop.push(entry);
+      } else {
+        repeatedBottom.push(entry);
+      }
+    }
+
+    return [...uniqueTop, ...repeatedBottom];
   }, [editionItems, dietFilter, activeCategory, search]);
 
   const handleEditionChange = (next: MenuEditionId) => {
@@ -294,8 +318,7 @@ export const FullMenuSection: React.FC = () => {
           </div>
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-            {filteredItems.map((item, index) => {
-              const imgSrc = getDishImage(item, index);
+            {filteredItems.map(({ item, image: imgSrc }) => {
               return (
                 <button
                   key={item.id}
