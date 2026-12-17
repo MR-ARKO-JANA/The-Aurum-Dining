@@ -9,26 +9,108 @@ import {
   MenuItem,
 } from '../data/menuData';
 
-const CATEGORY_FALLBACK_IMAGE: Record<string, string> = {
-  Soup: '/media/signature-8.jpg',
-  Salad: '/media/dishes/dish-salad-mezze.jpg',
-  'European Starters': '/media/dishes/dish-salad-mezze.jpg',
-  'European Mains': '/media/dishes/dish-pasta-european.jpg',
-  'Thin Crusted Pizza': '/media/dishes/dish-pizza-gourmet.jpg',
-  'Awadhi Cuisine Bhatti': '/media/dishes/dish-awadhi-kebab.jpg',
-  'Oriental Starter': '/media/dishes/dish-oriental-paneer.jpg',
-  'Oriental Mains': '/media/dishes/dish-oriental-paneer.jpg',
-  'Rice / Noodles / Curry': '/media/dishes/dish-fried-rice-curry.jpg',
-  'Non-Veg Speciality & Mains': '/media/dishes/dish-indian-curry-nv.jpg',
-  'Vegetarian Mains': '/media/dishes/dish-paneer-veg.jpg',
-  Lentils: '/media/dishes/dish-paneer-veg.jpg',
-  'Biryani & Pulao': '/media/dishes/dish-biryani.jpg',
-  'Accompaniments & Bread': '/media/dishes/dish-tandoori-bread.jpg',
-  Dessert: '/media/dishes/dish-dessert.jpg',
+const CATEGORY_IMAGE_POOL: Record<string, string[]> = {
+  Soup: [
+    '/media/dishes/dish-mushroom-soup.jpg',
+    '/media/signature-8.jpg',
+    '/media/chef-plating.jpg',
+  ],
+  Salad: [
+    '/media/dishes/dish-salad-mezze.jpg',
+    '/media/dishes/dish-som-tom.jpg',
+    '/media/spread-continental.jpg',
+    '/media/chef-plating.jpg',
+  ],
+  'European Starters': [
+    '/media/dishes/dish-bruschetta.jpg',
+    '/media/dishes/dish-nachos.jpg',
+    '/media/dishes/dish-souvlaki.jpg',
+    '/media/dishes/dish-salad-mezze.jpg',
+    '/media/gourmet-burger.jpg',
+    '/media/signature-1.jpg',
+    '/media/signature-7.jpg',
+  ],
+  'European Mains': [
+    '/media/dishes/dish-pasta-european.jpg',
+    '/media/dishes/dish-fish-meuniere.jpg',
+    '/media/chef-plating.jpg',
+    '/media/spread-continental.jpg',
+    '/media/herb-cutlet.jpg',
+  ],
+  'Thin Crusted Pizza': [
+    '/media/burrata-pizza.jpg',
+    '/media/dishes/dish-pizza-gourmet.jpg',
+    '/media/spread-continental.jpg',
+  ],
+  'Awadhi Cuisine Bhatti': [
+    '/media/dishes/dish-awadhi-kebab.jpg',
+    '/media/dishes/dish-pesto-paneer.jpg',
+    '/media/herb-cutlet.jpg',
+    '/media/signature-1.jpg',
+    '/media/signature-2.jpg',
+  ],
+  'Oriental Starter': [
+    '/media/dishes/dish-chilli-babycorn.jpg',
+    '/media/dishes/dish-drums-heaven.jpg',
+    '/media/dishes/dish-oriental-paneer.jpg',
+    '/media/signature-2.jpg',
+    '/media/signature-3.jpg',
+    '/media/signature-6.jpg',
+  ],
+  'Oriental Mains': [
+    '/media/dishes/dish-oriental-paneer.jpg',
+    '/media/signature-3.jpg',
+    '/media/dishes/dish-drums-heaven.jpg',
+    '/media/dishes/dish-chilli-babycorn.jpg',
+    '/media/signature-2.jpg',
+  ],
+  'Rice / Noodles / Curry': [
+    '/media/signature-4.jpg',
+    '/media/signature-5.jpg',
+    '/media/dishes/dish-fried-rice-curry.jpg',
+    '/media/dishes/dish-thai-green-curry.jpg',
+    '/media/signature-7.jpg',
+  ],
+  'Non-Veg Speciality & Mains': [
+    '/media/dishes/dish-indian-curry-nv.jpg',
+    '/media/dishes/dish-kancha-lanka-murgi.jpg',
+    '/media/signature-1.jpg',
+    '/media/signature-7.jpg',
+    '/media/herb-cutlet.jpg',
+  ],
+  'Vegetarian Mains': [
+    '/media/dishes/dish-paneer-veg.jpg',
+    '/media/dishes/dish-dal-makhani.jpg',
+    '/media/dishes/dish-pesto-paneer.jpg',
+  ],
+  Lentils: [
+    '/media/dishes/dish-dal-makhani.jpg',
+    '/media/dishes/dish-paneer-veg.jpg',
+  ],
+  'Biryani & Pulao': [
+    '/media/dishes/dish-biryani.jpg',
+    '/media/dishes/dish-fried-rice-curry.jpg',
+    '/media/dishes/dish-indian-curry-nv.jpg',
+  ],
+  'Accompaniments & Bread': [
+    '/media/dishes/dish-tandoori-bread.jpg',
+    '/media/dishes/dish-salad-mezze.jpg',
+    '/media/dishes/dish-som-tom.jpg',
+  ],
+  Dessert: [
+    '/media/dishes/dish-dessert.jpg',
+    '/media/dishes/dish-caramel-custard.jpg',
+    '/media/spread-continental.jpg',
+  ],
 };
 
-function getDishImage(item: MenuItem): string {
-  return item.image ?? CATEGORY_FALLBACK_IMAGE[item.category] ?? '/media/chef-plating.jpg';
+function getDishImage(item: MenuItem, index = 0): string {
+  if (item.image) return item.image;
+  const pool = CATEGORY_IMAGE_POOL[item.category];
+  if (pool && pool.length > 0) {
+    return pool[index % pool.length];
+  }
+  return '/media/chef-plating.jpg';
 }
 
 export const FullMenuSection: React.FC = () => {
@@ -36,7 +118,7 @@ export const FullMenuSection: React.FC = () => {
   const [search, setSearch] = useState('');
   const [dietFilter, setDietFilter] = useState<'All' | DietaryType>('All');
   const [activeCategory, setActiveCategory] = useState<string>('All');
-  const [selectedDish, setSelectedDish] = useState<MenuItem | null>(null);
+  const [selectedDish, setSelectedDish] = useState<{ item: MenuItem; image: string } | null>(null);
 
   useEffect(() => {
     if (!selectedDish) return;
@@ -212,13 +294,13 @@ export const FullMenuSection: React.FC = () => {
           </div>
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-            {filteredItems.map((item) => {
-              const imgSrc = getDishImage(item);
+            {filteredItems.map((item, index) => {
+              const imgSrc = getDishImage(item, index);
               return (
                 <button
                   key={item.id}
                   type="button"
-                  onClick={() => setSelectedDish(item)}
+                  onClick={() => setSelectedDish({ item, image: imgSrc })}
                   className="w-full text-left rounded-2xl bg-white border border-[#D4AF37]/30 p-4 sm:p-5 flex gap-4 items-start shadow-[0_8px_24px_rgba(13,11,10,0.05)] hover:border-[#9E7B1E] hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(13,11,10,0.1)] transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
                 >
                   <img
@@ -284,7 +366,7 @@ export const FullMenuSection: React.FC = () => {
             className="fixed inset-0 z-[95] bg-black/75 backdrop-blur-sm flex items-center justify-center p-5"
             role="dialog"
             aria-modal="true"
-            aria-label={selectedDish.name}
+            aria-label={selectedDish.item.name}
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.93, y: 12 }}
@@ -305,8 +387,8 @@ export const FullMenuSection: React.FC = () => {
 
               <div className="aspect-[4/3] w-full overflow-hidden bg-[#181412]">
                 <img
-                  src={getDishImage(selectedDish)}
-                  alt={selectedDish.name}
+                  src={selectedDish.image}
+                  alt={selectedDish.item.name}
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -315,35 +397,35 @@ export const FullMenuSection: React.FC = () => {
                 <div className="flex items-center gap-2 flex-wrap">
                   <span
                     className={`inline-flex items-center text-[10px] font-bold tracking-wider uppercase px-2.5 py-0.5 rounded-full ${
-                      selectedDish.dietary === 'Veg'
+                      selectedDish.item.dietary === 'Veg'
                         ? 'bg-emerald-50 text-emerald-800 border border-emerald-300'
                         : 'bg-rose-50 text-[#C84B31] border border-[#C84B31]/30'
                     }`}
                   >
-                    {selectedDish.dietary}
+                    {selectedDish.item.dietary}
                   </span>
-                  {selectedDish.isSignature && (
+                  {selectedDish.item.isSignature && (
                     <span className="inline-flex items-center gap-1 text-[10px] font-bold tracking-wider uppercase px-2.5 py-0.5 rounded-full bg-[#F9F4EB] text-[#9E7B1E] border border-[#D4AF37]/50">
                       <Sparkles className="w-2.5 h-2.5" />
                       <span>Signature</span>
                     </span>
                   )}
                   <span className="text-[10px] font-semibold tracking-[0.16em] uppercase text-[#9E7B1E]">
-                    {selectedDish.category}
+                    {selectedDish.item.category}
                   </span>
                 </div>
 
                 <div className="mt-3 flex items-start justify-between gap-4">
                   <h3 className="font-display text-2xl font-bold text-[#0D0B0A] leading-snug">
-                    {selectedDish.name}
+                    {selectedDish.item.name}
                   </h3>
                   <span className="font-display text-xl font-bold text-[#9E7B1E] shrink-0">
-                    {selectedDish.priceLabel ?? `₹${selectedDish.price}`}
+                    {selectedDish.item.priceLabel ?? `₹${selectedDish.item.price}`}
                   </span>
                 </div>
 
                 <p className="mt-3 text-sm text-[#181412]/80 leading-relaxed">
-                  {selectedDish.description}
+                  {selectedDish.item.description}
                 </p>
 
                 <div className="mt-5 pt-4 border-t border-[#D4AF37]/25 flex items-center justify-between text-xs text-[#9E7B1E]">

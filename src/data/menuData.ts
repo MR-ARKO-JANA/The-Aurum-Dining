@@ -39,7 +39,7 @@ export const MENU_ITEMS: MenuItem[] = [
     dietary: 'Veg',
     price: 245,
     description: 'Thicken creamy soup made with mushroom paste, traditional taste, topped with snow white.',
-    image: '/media/signature-8.jpg',
+    image: '/media/dishes/dish-mushroom-soup.jpg',
   },
   {
     id: 'soup-cream-chicken',
@@ -93,6 +93,7 @@ export const MENU_ITEMS: MenuItem[] = [
     dietary: 'Veg',
     price: 335,
     description: 'Julienned raw papaya tossed with a sweet & sour spicy dressing.',
+    image: '/media/dishes/dish-som-tom.jpg',
   },
   {
     id: 'salad-aurum-house',
@@ -144,6 +145,7 @@ export const MENU_ITEMS: MenuItem[] = [
     dietary: 'Veg',
     price: 345,
     description: 'Finely chopped avocado mixed with EVO, lemon, honey, and arugula leaves.',
+    image: '/media/dishes/dish-bruschetta.jpg',
   },
   {
     id: 'eu-st-nachos-desperado',
@@ -153,6 +155,7 @@ export const MENU_ITEMS: MenuItem[] = [
     dietary: 'Veg',
     price: 345,
     description: 'Spicy-sour-sweet-umami oven-flashed nachos with cheese, pico-de-gallo, tomato salsa, jalapeños & refried beans.',
+    image: '/media/dishes/dish-nachos.jpg',
   },
   {
     id: 'eu-st-cajun-broccoli',
@@ -180,6 +183,7 @@ export const MENU_ITEMS: MenuItem[] = [
     dietary: 'Non-Veg',
     price: 395,
     description: 'Juicy chicken marinated in a secret Lebanese dressing, grilled and served with pita and roasted garlic tzatziki.',
+    image: '/media/dishes/dish-souvlaki.jpg',
   },
   {
     id: 'eu-st-fish-wrapped-prawn',
@@ -267,7 +271,7 @@ export const MENU_ITEMS: MenuItem[] = [
     price: 525,
     isSignature: true,
     description: 'Golden-crusted fish dredged in flour and fried, topped with lemon butter sauce, served with herby spaghetti.',
-    image: '/media/chef-plating.jpg',
+    image: '/media/dishes/dish-fish-meuniere.jpg',
   },
   {
     id: 'eu-mc-agleo-olio-chicken',
@@ -473,6 +477,7 @@ export const MENU_ITEMS: MenuItem[] = [
     dietary: 'Veg',
     price: 375,
     description: 'Paneer stuffed with dry fruits and cheese, marinated in pesto and charred in clay oven.',
+    image: '/media/dishes/dish-pesto-paneer.jpg',
   },
   {
     id: 'awadhi-motilal-golgappe',
@@ -529,6 +534,7 @@ export const MENU_ITEMS: MenuItem[] = [
     dietary: 'Veg',
     price: 345,
     description: 'Baby corn lightly battered and fried until crisp, then tossed with chilli-seasoned sauce.',
+    image: '/media/dishes/dish-chilli-babycorn.jpg',
   },
   {
     id: 'or-st-corn-salt-pepper',
@@ -633,7 +639,7 @@ export const MENU_ITEMS: MenuItem[] = [
     price: 425,
     isSignature: true,
     description: 'Chicken lollipops marinated with spices, fried until crisp, and coated in a bold Indo-Chinese sauce.',
-    image: '/media/signature-2.jpg',
+    image: '/media/dishes/dish-drums-heaven.jpg',
   },
   {
     id: 'or-st-chicken-salt-pepper',
@@ -1038,6 +1044,7 @@ export const MENU_ITEMS: MenuItem[] = [
     dietary: 'Veg',
     price: 445,
     description: 'Aromatic green curry with fragrant herbs and creamy coconut flavour, served with rice.',
+    image: '/media/dishes/dish-thai-green-curry.jpg',
   },
 
   // === MAINS (NON-VEG SPECIALITY & MAIN COURSE) (Page 9) ===
@@ -1081,6 +1088,7 @@ export const MENU_ITEMS: MenuItem[] = [
     dietary: 'Non-Veg',
     price: 495,
     description: 'Bengal gharana-style chicken curry with green chilli, fresh coriander, and secret spices.',
+    image: '/media/dishes/dish-kancha-lanka-murgi.jpg',
   },
   {
     id: 'nv-kala-pathar-mutton',
@@ -1260,6 +1268,7 @@ export const MENU_ITEMS: MenuItem[] = [
     price: 425,
     isSignature: true,
     description: 'Slow-cooked kali dal, rich, creamy, and buttery.',
+    image: '/media/dishes/dish-dal-makhani.jpg',
   },
 
   // === BIRYANI & PULAO (Page 11) ===
@@ -1434,6 +1443,7 @@ export const MENU_ITEMS: MenuItem[] = [
     dietary: 'Veg',
     price: 355,
     description: 'A creamy baked and steamed milk pudding topped with caramel sauce.',
+    image: '/media/dishes/dish-caramel-custard.jpg',
   },
   {
     id: 'des-gulab-jamun',
