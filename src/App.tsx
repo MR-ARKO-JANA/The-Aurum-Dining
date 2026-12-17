@@ -13,6 +13,7 @@ import { LuxuryFooter } from './components/LuxuryFooter';
 import { ScrollProgressAndWhatsApp } from './components/ScrollProgressAndWhatsApp';
 import { OutletDetailPage } from './components/OutletDetailPage';
 import { OUTLETS, OutletInfo } from './data/outletsData';
+import { applyPageSeo } from './utils/seo';
 
 function getSlugFromPath(pathname: string): OutletInfo['slug'] | null {
   const match = pathname.match(/^\/outlets\/(kolkata|salt-lake|ballygunge)\/?$/i);
@@ -48,6 +49,26 @@ export function App() {
   const activeOutlet = activeOutletSlug
     ? OUTLETS.find((o) => o.slug === activeOutletSlug) ?? null
     : null;
+
+  useEffect(() => {
+    if (activeOutlet) {
+      applyPageSeo({
+        title: `${activeOutlet.name} — ${activeOutlet.area} | Menu, Offers & Location | The Lay Lawn`,
+        description: `Explore ${activeOutlet.name} (${activeOutlet.area}) — ${activeOutlet.tagline}. View full multi-cuisine menu with INR prices, dine-in offers, ambience & directions. Call ${activeOutlet.phone}.`,
+        path: `/outlets/${activeOutlet.slug}`,
+        image: activeOutlet.heroImage,
+        breadcrumbName: activeOutlet.name,
+      });
+    } else {
+      applyPageSeo({
+        title: 'The Lay Lawn | Fine Dining Restaurant in New Town Action Area II, Kolkata',
+        description:
+          'The Lay Lawn — fine dining & multi-cuisine restaurant in New Town Action Area II, Rajarhat, Kolkata. Enjoy Royal Bengali, Mughlai, Chinese & Continental dining, family dinners, celebrations & bespoke catering. Call +91 9903249799.',
+        path: '/',
+        image: '/media/landingpic.png',
+      });
+    }
+  }, [activeOutlet]);
 
   return (
     <MotionConfig reducedMotion="never">

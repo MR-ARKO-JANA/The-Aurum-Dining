@@ -330,7 +330,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: 'How do I reserve a table or inquire about private dining?',
     answer:
-      'We keep reservations personal and effortless—simply call us directly at +91 9903249799 with your preferred date, time, and party size.',
+      'We keep table reservations in New Town Kolkata effortless—simply call us directly at +91 9903249799 with your preferred date, time, and party size for family dinners, birthday celebrations, or anniversary dinners.',
   },
   {
     question: 'Do you offer vegetarian and Jain-friendly options?',

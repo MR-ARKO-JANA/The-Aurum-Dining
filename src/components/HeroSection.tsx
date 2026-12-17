@@ -18,7 +18,8 @@ export const HeroSection: React.FC = () => {
       >
         <img
           src="/media/landingpic.png"
-          alt="The Lay Lawn luxury interior backdrop"
+          alt="The Lay Lawn fine dining restaurant interior in New Town Action Area II, Kolkata"
+          fetchPriority="high"
           className="w-full h-full object-cover object-center contrast-[1.07] saturate-[1.08] brightness-[1.04]"
         />
         <div

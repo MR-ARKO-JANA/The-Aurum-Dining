@@ -118,15 +118,27 @@ export const OutletDetailPage: React.FC<OutletDetailPageProps> = ({
       <section className="relative h-[46vh] min-h-[320px] max-h-[500px] w-full overflow-hidden">
         <img
           src={outlet.heroImage}
-          alt={`${outlet.name} — ${outlet.area}`}
+          alt={`${outlet.name} fine dining restaurant in ${outlet.area}`}
+          fetchPriority="high"
           className="w-full h-full object-cover object-center"
         />
       </section>
 
-      {/* Outlet Title + Location / Hours / Ambience & Bespoke Catering Details */}
+      {/* Outlet Title + Breadcrumb + Location / Hours / Ambience & Bespoke Catering Details */}
       <section className="bg-[#181412] border-y border-[#D4AF37]/25 py-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#D4AF37]/20 pb-6">
           <div>
+            <nav aria-label="Breadcrumb" className="text-xs text-[#F9F4EB]/60 mb-3 flex items-center gap-1.5">
+              <button type="button" onClick={onBack} className="hover:text-[#F5D77F] transition-colors">
+                Home
+              </button>
+              <span aria-hidden="true">/</span>
+              <button type="button" onClick={onBack} className="hover:text-[#F5D77F] transition-colors">
+                Outlets
+              </button>
+              <span aria-hidden="true">/</span>
+              <span className="text-[#F5D77F] font-medium">{outlet.name}</span>
+            </nav>
             <span className="inline-block px-3.5 py-1 rounded-full border border-[#D4AF37]/50 bg-[#0D0B0A] text-[11px] font-semibold tracking-[0.22em] uppercase text-[#F5D77F] mb-3">
               Outlet {outlet.index} • Est. {outlet.established}
             </span>
