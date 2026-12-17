@@ -11,10 +11,10 @@ export const ScrollProgressAndWhatsApp: React.FC = () => {
 
   return (
     <>
-      {/* Floating "Developed by DEGE Serve" Badge with Subtle Bottom Glow */}
+      {/* Floating "Developed by DigiServ" Badge with Subtle Bottom Glow */}
       <div
         className="fixed bottom-3 right-3 sm:bottom-4 sm:right-4 z-[65] group select-none"
-        aria-label="Developed by DEGE Serve"
+        aria-label="Developed by DigiServ"
       >
         {/* Soft understated bottom-edge underglow */}
         <div
@@ -73,7 +73,7 @@ export const ScrollProgressAndWhatsApp: React.FC = () => {
           <div className="flex items-center gap-1.5 text-[11px] leading-none">
             <span className="text-[#F9F4EB]/70 font-normal">Developed by</span>
             <span className="font-semibold tracking-wide text-[#F5D77F]">
-              DEGE Serve
+              DigiServ
             </span>
           </div>
         </div>
