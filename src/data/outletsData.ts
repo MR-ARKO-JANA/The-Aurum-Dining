@@ -135,18 +135,18 @@ export const OUTLETS: OutletInfo[] = [
   {
     slug: 'salt-lake',
     index: '02',
-    name: 'Salt Lake',
-    area: 'Sector V, Salt Lake',
-    tagline: 'The Lay Lawn Pavilion • 180+ Guests',
-    cardImage: '/media/hero-ambience-2.png',
-    heroImage: '/media/hero-ambience-2.png',
-    address: '18 Demo Avenue, Sector V, Salt Lake, Kolkata 700091',
+    name: 'The Lay Lawn',
+    area: 'Kalyani • Served by BIMRAT STORY HOSPITALITY PVT LTD',
+    tagline: 'The Lay Lawn Pavilion • Flavors Of Royalty',
+    cardImage: '/media/outlet-2-cover.jpg',
+    heroImage: '/media/outlet-2-cover.jpg',
+    address: 'The Lay Lawn (Served by BIMRAT STORY HOSPITALITY PVT LTD), West Bengal',
     established: '2020',
     hours: 'Daily: 11:30 AM - 10:00 PM',
-    phone: '+91 00000 00002',
-    mapUrl: 'https://maps.app.goo.gl/8BGkZBfe8H3pE4xT7',
+    phone: '+91 9903249799',
+    mapUrl: 'https://maps.app.goo.gl/bR5rLHzitis46vXS8',
     mapEmbedUrl:
-      'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3560.880388008502!2d88.3562142!3d22.5171173!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a0277b98edfcc31%3A0xccd63d5881236813!2sKolkata%20Rajbari!5e1!3m2!1sen!2sin!4v1796927674731!5m2!1sen!2sin',
+      'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3549.522518122923!2d88.42077847531175!3d22.95393477922195!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39f895001d3e8901%3A0xf443602648e61b3e!2sThe%20Lay%20lawn%20(Served%20by%20BIMRAT%20STORY%20HOSPITALITY%20PVTLTD.)!5e1!3m2!1sen!2sin!4v1798483278356!5m2!1sen!2sin',
     ambienceSummary:
       'Surrounded by lush greenery, our open-air garden pavilion and relaxed dining hall transition effortlessly from daytime team lunches to starlit dinners.',
     cateringSummary:
