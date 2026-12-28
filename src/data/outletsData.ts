@@ -172,18 +172,18 @@ export const OUTLETS: OutletInfo[] = [
   {
     slug: 'ballygunge',
     index: '03',
-    name: 'Ballygunge',
-    area: 'Gariahat, Ballygunge',
-    tagline: 'Contemporary Banquet & Bespoke Catering',
-    cardImage: '/media/banquet-toast.jpg',
-    heroImage: '/media/banquet-toast.jpg',
-    address: '36 Demo Road, Gariahat area, Ballygunge, Kolkata 700019',
+    name: 'Kabuli Darbar',
+    area: 'Kanchrapara Bagmore, Opposite SBI ATM',
+    tagline: 'Biriyani and Kababs • Co-partner The Lay Lawn',
+    cardImage: '/media/outlet-3-cover.jpg',
+    heroImage: '/media/outlet-3-cover.jpg',
+    address: 'Kanchrapara Bagmore, Opposite SBI ATM, West Bengal 743145',
     established: '2023',
     hours: 'Daily: 12:00 PM - 11:00 PM',
-    phone: '+91 00000 00003',
-    mapUrl: 'https://maps.app.goo.gl/Z91sHxVittyvSYfr9',
+    phone: '+91 9903249799',
+    mapUrl: 'https://maps.app.goo.gl/ZfRqBkrf9qBqu6FK8',
     mapEmbedUrl:
-      'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3560.9142857516335!2d88.3541197!3d22.5158016!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a02714abb9a5c65%3A0xd975c5ae67c932c4!2sScoody!5e1!3m2!1sen!2sin!4v1796927600111!5m2!1sen!2sin',
+      'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3549.5223108441664!2d88.42077617531173!3d22.953942679221175!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39f895b84b119aef%3A0x47d3c490bbc88ab6!2sKabuli%20Darbar%20Co%20partner%20The%20Lay%20Lawn!5e1!3m2!1sen!2sin!4v1798485114613!5m2!1sen!2sin',
     ambienceSummary:
       'A contemporary South Kolkata dining room celebrating leisurely Bengali hospitality, warm brass accents, and curated family seating.',
     cateringSummary:
