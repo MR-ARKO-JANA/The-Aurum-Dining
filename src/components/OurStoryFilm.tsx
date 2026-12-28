@@ -11,30 +11,97 @@ export const OurStoryFilm: React.FC = () => {
       className="relative z-20 -mt-6 rounded-t-[24px] md:rounded-t-[32px] bg-[#181412] border-t border-[#D4AF37]/30 py-16 sm:py-24 shadow-[0_-20px_50px_rgba(0,0,0,0.6)]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          {/* 45% Story Column (5 cols on 12-col grid) */}
-          <div className="lg:col-span-5 space-y-5">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          {/* Story Column (6 cols on 12-col grid) */}
+          <div className="lg:col-span-6 space-y-5">
             <p className="text-xs font-medium tracking-[0.25em] uppercase text-[#D4AF37]">
               Our Story • Inside The Kitchen
             </p>
             <h2
               className="font-display font-semibold text-[#F9F4EB] leading-tight"
-              style={{ fontSize: 'clamp(1.75rem, 3.6vw, 2.85rem)' }}
+              style={{ fontSize: 'clamp(1.75rem, 3.4vw, 2.75rem)' }}
             >
-              Crafted with Soul by{' '}
-              <span className="italic gold-gradient-text">The Lay Lawn</span>
+              Our Journey –{' '}
+              <span className="italic gold-gradient-text">
+                From a Dream to a Dining Experience
+              </span>
             </h2>
-            <p className="text-sm sm:text-base text-[#F9F4EB]/80 leading-relaxed">
-              Born from Kolkata’s timeless love for unhurried feasts,{' '}
-              <strong className="text-[#F5D77F] font-medium">The Aurum Dining</strong>{' '}
-              pairs the open-air charm of The Lay Lawn with a kitchen that respects both
-              ancestral slow-cooking and live-fire precision.
+            <p className="text-sm sm:text-base font-medium text-[#F5D77F] tracking-wide">
+              A Journey Built on Passion, Quality &amp; the Art of Hospitality
             </p>
-            <p className="text-sm text-[#F9F4EB]/70 leading-relaxed">
-              Every kasundi marinade, hand-folded dimsum, and 48-hour sourdough pizza is
-              prepared fresh to order—whether you are dining with family tonight or hosting
-              a landmark celebration.
-            </p>
+
+            <div className="space-y-4 text-sm sm:text-[15px] text-[#F9F4EB]/80 leading-relaxed">
+              <p>
+                Every great journey begins with a vision. Ours began with a simple yet
+                powerful belief: People deserve great food, exceptional hospitality and
+                beautiful dining experiences, no matter where they live.
+              </p>
+              <p>
+                Our journey started with{' '}
+                <strong className="text-[#F5D77F] font-medium">The Lay Lawn</strong>, with
+                a dream to bring quality dining, memorable celebrations and warm hospitality
+                to a small town. We wanted to prove that world-class food and a wonderful
+                ambience should not be limited to big cities. Every guest deserves an
+                experience that makes them feel special.
+              </p>
+              <p>
+                With the love and trust of our guests, our vision continued to grow. This
+                gave birth to{' '}
+                <strong className="text-[#F5D77F] font-medium">Kabuli Darbar</strong>, a
+                celebration of rich flavours, culinary traditions and the distinctive charm
+                of Afghani-inspired cuisine. It was another step forward in our commitment
+                to exploring food, creating identities and offering something unique to our
+                customers.
+              </p>
+              <p>
+                And then came{' '}
+                <strong className="text-[#F5D77F] font-medium">THE AURUM Dining</strong> –
+                a new chapter, a bigger vision and a more refined expression of everything
+                we believe in.
+              </p>
+              <p>
+                With <strong className="text-[#F5D77F] font-medium">THE AURUM</strong>, we
+                wanted to go beyond just serving food. We envisioned a place where beautiful
+                interiors meet exceptional flavours, where celebrations become memories,
+                where friends and families come together, and where every visit feels like
+                an experience worth remembering.
+              </p>
+              <p>
+                From the humble beginnings of{' '}
+                <strong className="text-[#F5D77F] font-medium">The Lay Lawn</strong> to
+                the distinctive identity of{' '}
+                <strong className="text-[#F5D77F] font-medium">Kabuli Darbar</strong> and
+                the sophisticated dining experience of{' '}
+                <strong className="text-[#F5D77F] font-medium">THE AURUM</strong>, our
+                journey has always been guided by the same philosophy:
+              </p>
+              <blockquote className="border-l-2 border-[#D4AF37] pl-4 py-1 italic text-[#F5D77F] font-display text-base sm:text-lg">
+                We don’t just believe in serving food. We believe in creating experiences.
+              </blockquote>
+              <p>
+                Our journey is still unfolding, and our ambition remains stronger than ever
+                – to raise the standards of dining, hospitality and culinary experiences,
+                bringing the finest to every town and every city we become a part of.
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-[#D4AF37]/25 bg-[#0D0B0A]/60 p-5 space-y-3">
+              <h3 className="font-display text-lg font-semibold text-[#F5D77F]">
+                Our Promise
+              </h3>
+              <ul className="space-y-1.5 text-sm text-[#F9F4EB]/85">
+                <li>To serve with passion.</li>
+                <li>To welcome with warmth.</li>
+                <li>To create with imagination.</li>
+                <li>And to make every guest feel at home.</li>
+              </ul>
+              <p className="pt-1 text-xs sm:text-sm font-medium tracking-wide text-[#D4AF37]">
+                Three identities. One vision. An everlasting passion for hospitality.
+              </p>
+              <p className="text-sm italic text-[#F9F4EB]/75">
+                The journey continues…
+              </p>
+            </div>
 
             <div className="pt-2 flex flex-wrap items-center gap-3">
               <a
@@ -54,8 +121,8 @@ export const OurStoryFilm: React.FC = () => {
             </div>
           </div>
 
-          {/* 55% Cooking Film Column (7 cols on 12-col grid) */}
-          <div className="lg:col-span-7">
+          {/* Cooking Film Column (6 cols on 12-col grid, sticky on desktop) */}
+          <div className="lg:col-span-6 lg:sticky lg:top-28">
             <div className="relative rounded-3xl overflow-hidden border border-[#D4AF37]/35 bg-[#0D0B0A] shadow-[0_24px_60px_rgba(0,0,0,0.65)]">
               <div className="aspect-video w-full relative">
                 <video
