@@ -37,7 +37,7 @@ export const Navbar: React.FC = () => {
             className="flex items-center gap-3 min-h-[48px] group shrink-0"
           >
             <img
-              src="/media/landinglogo.png"
+              src="/media/landinglogo.jpg"
               alt="The Lay Lawn"
               className="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover border border-[#D4AF37]/70 shadow-[0_0_14px_rgba(212,175,55,0.25)] transition-transform duration-300 group-hover:scale-105"
             />
@@ -109,7 +109,7 @@ export const Navbar: React.FC = () => {
                 <div className="flex items-center justify-between pb-5 border-b border-[#D4AF37]/20">
                   <div className="flex items-center gap-3">
                     <img
-                      src="/media/landinglogo.png"
+                      src="/media/landinglogo.jpg"
                       alt="The Lay Lawn"
                       className="w-11 h-11 rounded-full object-cover border border-[#D4AF37]/70"
                     />

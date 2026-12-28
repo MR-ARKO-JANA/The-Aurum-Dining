@@ -102,7 +102,7 @@ export const OutletDetailPage: React.FC<OutletDetailPageProps> = ({
               <AurumEmblem className="w-9 h-9" />
             ) : (
               <img
-                src="/media/landinglogo.png"
+                src="/media/landinglogo.jpg"
                 alt={outlet.name}
                 className="w-9 h-9 rounded-full object-cover border border-[#D4AF37]/60"
               />

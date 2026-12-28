@@ -47,7 +47,7 @@ export const HeroSection: React.FC = () => {
           className="flex flex-col items-center"
         >
           <img
-            src="/media/landinglogo.png"
+            src="/media/landinglogo.jpg"
             alt="The Lay Lawn"
             className="w-28 h-28 sm:w-36 sm:h-36 mb-6 rounded-full object-cover border-2 border-[#D4AF37]/80 drop-shadow-[0_0_30px_rgba(212,175,55,0.45)]"
           />

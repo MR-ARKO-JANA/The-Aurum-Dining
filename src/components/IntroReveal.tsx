@@ -88,7 +88,7 @@ export const IntroReveal: React.FC<IntroRevealProps> = ({ onComplete }) => {
             className="relative z-10 flex flex-col items-center text-center px-6"
           >
             <img
-              src="/media/landinglogo.png"
+              src="/media/landinglogo.jpg"
               alt="The Lay Lawn Logo"
               className="w-32 h-32 sm:w-40 sm:h-40 mb-5 rounded-full object-cover border-2 border-[#D4AF37]/80 drop-shadow-[0_0_28px_rgba(212,175,55,0.45)]"
             />
