@@ -196,9 +196,11 @@ export const OUTLETS: OutletInfo[] = [
       image: '/media/chef-plating.jpg',
     },
     favourites: [
-      { name: 'Bhetki Paturi', image: '/media/chef-plating.jpg' },
-      { name: 'Daab Chingri', image: '/media/signature-1.jpg' },
-      { name: 'Mishti Doi', image: '/media/signature-6.jpg' },
+      { name: 'Murgh Butter Masala', image: '/media/outlet3-fav-1.jpg' },
+      { name: 'Wok Hakka Noodles', image: '/media/outlet3-fav-2.jpg' },
+      { name: 'Kabuli Dum Biryani', image: '/media/outlet3-fav-3.jpg' },
+      { name: 'Afghani Tengri Kebab', image: '/media/outlet3-fav-4.jpg' },
+      { name: 'Caesar Salad', image: '/media/outlet3-fav-5.jpg' },
     ],
     story:
       'Established in 2023, the Ballygunge outlet celebrates leisurely Bengali dining with a contemporary interior. Families and weekend diners return for banana-leaf fish, coconut prawn curry and classic desserts.',
