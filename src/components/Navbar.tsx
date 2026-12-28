@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Menu, X, Phone, MapPin } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { CONTACT } from '../data/showcaseData';
+import { Logo3D } from './Logo3D';
 
 const NAV_LINKS = [
   { label: 'Signature Platter', href: '#signature-platter' },
@@ -36,10 +37,11 @@ export const Navbar: React.FC = () => {
             href="#hero"
             className="flex items-center gap-3 min-h-[48px] group shrink-0"
           >
-            <img
-              src="/media/landinglogo.jpg"
+            <Logo3D
+              sizeClass="w-12 h-12 sm:w-14 sm:h-14"
+              interactive={false}
+              className="transition-transform duration-300 group-hover:scale-105"
               alt="The Lay Lawn"
-              className="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover border border-[#D4AF37]/70 shadow-[0_0_14px_rgba(212,175,55,0.25)] transition-transform duration-300 group-hover:scale-105"
             />
             <div className="leading-tight">
               <span className="block font-display text-base sm:text-lg font-semibold tracking-[0.14em] gold-gradient-text">

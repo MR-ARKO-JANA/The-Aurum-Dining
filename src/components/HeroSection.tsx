@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Sparkles, Phone, ArrowDown } from 'lucide-react';
 import { CONTACT, MARQUEE_ITEMS } from '../data/showcaseData';
+import { Logo3D } from './Logo3D';
 
 export const HeroSection: React.FC = () => {
   return (
@@ -46,10 +47,10 @@ export const HeroSection: React.FC = () => {
           transition={{ duration: 0.7, delay: 0.15 }}
           className="flex flex-col items-center"
         >
-          <img
-            src="/media/landinglogo.jpg"
+          <Logo3D
+            sizeClass="w-28 h-28 sm:w-36 sm:h-36"
+            className="mb-6"
             alt="The Lay Lawn"
-            className="w-28 h-28 sm:w-36 sm:h-36 mb-6 rounded-full object-cover border-2 border-[#D4AF37]/80 drop-shadow-[0_0_30px_rgba(212,175,55,0.45)]"
           />
 
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#D4AF37]/45 bg-[#181412]/80 backdrop-blur-sm mb-5">

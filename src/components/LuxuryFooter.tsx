@@ -1,4 +1,5 @@
 import React from 'react';
+import { Logo3D } from './Logo3D';
 
 export const LuxuryFooter: React.FC = () => {
   return (
@@ -8,10 +9,9 @@ export const LuxuryFooter: React.FC = () => {
     >
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <div className="flex flex-col items-center space-y-4 pb-10 border-b border-[#D4AF37]/20">
-          <img
-            src="/media/landinglogo.jpg"
+          <Logo3D
+            sizeClass="w-16 h-16 sm:w-20 sm:h-20"
             alt="The Lay Lawn"
-            className="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover border border-[#D4AF37]/70"
           />
           <div>
             <h2 className="font-display text-2xl font-semibold gold-gradient-text tracking-wide">

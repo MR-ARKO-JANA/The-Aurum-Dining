@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Logo3D } from './Logo3D';
 
 interface IntroRevealProps {
   onComplete?: () => void;
@@ -87,10 +88,10 @@ export const IntroReveal: React.FC<IntroRevealProps> = ({ onComplete }) => {
             transition={{ duration: 0.65, ease: 'easeOut' }}
             className="relative z-10 flex flex-col items-center text-center px-6"
           >
-            <img
-              src="/media/landinglogo.jpg"
+            <Logo3D
+              sizeClass="w-32 h-32 sm:w-40 sm:h-40"
+              className="mb-5"
               alt="The Lay Lawn Logo"
-              className="w-32 h-32 sm:w-40 sm:h-40 mb-5 rounded-full object-cover border-2 border-[#D4AF37]/80 drop-shadow-[0_0_28px_rgba(212,175,55,0.45)]"
             />
             <p className="text-[11px] sm:text-xs tracking-[0.38em] uppercase text-[#D4AF37] mb-2">
               New Town Action Area II • Kolkata
