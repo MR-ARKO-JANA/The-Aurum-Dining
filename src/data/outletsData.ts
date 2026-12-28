@@ -87,6 +87,13 @@ const SHARED_MENU_CATEGORIES: OutletMenuCategory[] = [
       { name: 'Aam Pora Shorbot', price: 110 },
     ],
   },
+  {
+    title: 'Outlet specials',
+    items: [
+      { name: 'Mutton Dak Bungalow', price: 420 },
+      { name: 'Bhetki Paturi', price: 380 },
+    ],
+  },
 ];
 
 export const OUTLETS: OutletInfo[] = [
@@ -123,16 +130,7 @@ export const OUTLETS: OutletInfo[] = [
     ],
     story:
       'Our first outlet began in 2016 as a small dining room inspired by family recipes. In this brand story, it has grown into a lively gathering place for office lunches, family dinners and festive meals. Guests especially enjoy the slow-cooked mutton and traditional fish preparations.',
-    menuCategories: [
-      ...SHARED_MENU_CATEGORIES,
-      {
-        title: 'Outlet specials',
-        items: [
-          { name: 'Mutton Dak Bungalow', price: 420 },
-          { name: 'Bhetki Paturi', price: 380 },
-        ],
-      },
-    ],
+    menuCategories: SHARED_MENU_CATEGORIES,
   },
   {
     slug: 'salt-lake',
@@ -167,16 +165,7 @@ export const OUTLETS: OutletInfo[] = [
     ],
     story:
       'Opened in 2020, this branch brings homestyle Bengali cooking to the Sector V neighbourhood. Its relaxed atmosphere is designed for colleagues, students and families. The creamy prawn curry and fragrant pulao are local favourites.',
-    menuCategories: [
-      ...SHARED_MENU_CATEGORIES,
-      {
-        title: 'Outlet specials',
-        items: [
-          { name: 'Chicken Dak Bungalow', price: 310 },
-          { name: 'Chitol Muitha', price: 340 },
-        ],
-      },
-    ],
+    menuCategories: SHARED_MENU_CATEGORIES,
   },
   {
     slug: 'ballygunge',
@@ -211,15 +200,6 @@ export const OUTLETS: OutletInfo[] = [
     ],
     story:
       'Established in 2023, the Ballygunge outlet celebrates leisurely Bengali dining with a contemporary interior. Families and weekend diners return for banana-leaf fish, coconut prawn curry and classic desserts.',
-    menuCategories: [
-      ...SHARED_MENU_CATEGORIES,
-      {
-        title: 'Outlet specials',
-        items: [
-          { name: 'Bhetki Paturi', price: 380 },
-          { name: 'Daab Chingri', price: 490 },
-        ],
-      },
-    ],
+    menuCategories: SHARED_MENU_CATEGORIES,
   },
 ];
