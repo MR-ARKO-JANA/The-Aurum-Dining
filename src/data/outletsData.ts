@@ -185,7 +185,7 @@ export const OUTLETS: OutletInfo[] = [
     slug: 'ballygunge',
     index: '03',
     name: 'Kabuli Darbar',
-    area: 'Kanchrapara Bagmore, Opposite SBI ATM',
+    area: 'Bagmore, Halisahar, Kanchrapara • Opposite SBI Bank',
     tagline: 'Biriyani and Kababs • Co-partner The Lay Lawn',
     cardImage: '/media/outlet-3-cover.jpg',
     heroImage: '/media/outlet-3-cover.jpg',
