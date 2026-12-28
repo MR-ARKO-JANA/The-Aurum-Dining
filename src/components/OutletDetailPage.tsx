@@ -18,17 +18,6 @@ interface OutletDetailPageProps {
   onSelectOutlet: (slug: OutletInfo['slug']) => void;
 }
 
-const OUTLET_GALLERY = [
-  '/media/gallery-1.png',
-  '/media/gallery-2.png',
-  '/media/gallery-3.jpg',
-  '/media/gallery-4.jpg',
-  '/media/gallery-5.jpg',
-  '/media/gallery-6.jpg',
-  '/media/gallery-7.jpg',
-  '/media/gallery-8.jpg',
-];
-
 export const OutletDetailPage: React.FC<OutletDetailPageProps> = ({
   outlet,
   onBack,
@@ -36,22 +25,26 @@ export const OutletDetailPage: React.FC<OutletDetailPageProps> = ({
 }) => {
   const [galleryIdx, setGalleryIdx] = useState(0);
   const [prevGalleryIdx, setPrevGalleryIdx] = useState(0);
+  const galleryImages = outlet.gallery;
 
-  // Scroll to top when switching outlets
+  // Scroll to top & reset gallery index when switching outlets
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
+    setGalleryIdx(0);
+    setPrevGalleryIdx(0);
   }, [outlet.slug]);
 
-  // Continuously cycle through the 8 outlet gallery photos with zero black gap
+  // Continuously cycle through the outlet's gallery photos with zero black gap
   useEffect(() => {
+    if (galleryImages.length <= 1) return;
     const timer = window.setInterval(() => {
       setGalleryIdx((prev) => {
         setPrevGalleryIdx(prev);
-        return (prev + 1) % OUTLET_GALLERY.length;
+        return (prev + 1) % galleryImages.length;
       });
     }, 3000);
     return () => window.clearInterval(timer);
-  }, []);
+  }, [galleryImages.length]);
 
   return (
     <div className="min-h-screen bg-[#0D0B0A] text-[#F9F4EB] overflow-x-hidden">
@@ -303,7 +296,7 @@ export const OutletDetailPage: React.FC<OutletDetailPageProps> = ({
             </div>
             <div className="lg:col-span-6">
               <div className="relative aspect-[16/10] rounded-2xl overflow-hidden border border-[#DBC9AD] bg-[#181412]">
-                {OUTLET_GALLERY.map((src, idx) => {
+                {galleryImages.map((src, idx) => {
                   const isActive = idx === galleryIdx;
                   const isPrev = idx === prevGalleryIdx && idx !== galleryIdx;
                   return (
@@ -322,18 +315,20 @@ export const OutletDetailPage: React.FC<OutletDetailPageProps> = ({
                     />
                   );
                 })}
-                <div className="absolute bottom-3 inset-x-0 z-20 flex justify-center gap-1.5 pointer-events-none">
-                  {OUTLET_GALLERY.map((src, idx) => (
-                    <span
-                      key={src}
-                      className={`h-1.5 rounded-full transition-all duration-300 ${
-                        idx === galleryIdx
-                          ? 'w-5 bg-[#F5D77F]'
-                          : 'w-1.5 bg-white/60'
-                      }`}
-                    />
-                  ))}
-                </div>
+                {galleryImages.length > 1 && (
+                  <div className="absolute bottom-3 inset-x-0 z-20 flex justify-center gap-1.5 pointer-events-none">
+                    {galleryImages.map((src, idx) => (
+                      <span
+                        key={src}
+                        className={`h-1.5 rounded-full transition-all duration-300 ${
+                          idx === galleryIdx
+                            ? 'w-5 bg-[#F5D77F]'
+                            : 'w-1.5 bg-white/60'
+                        }`}
+                      />
+                    ))}
+                  </div>
+                )}
               </div>
             </div>
           </div>

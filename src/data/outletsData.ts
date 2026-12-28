@@ -37,6 +37,7 @@ export interface OutletInfo {
     image: string;
   };
   favourites: OutletFavourite[];
+  gallery: string[];
   story: string;
   menuCategories: OutletMenuCategory[];
 }
@@ -128,6 +129,16 @@ export const OUTLETS: OutletInfo[] = [
       { name: 'Shorshe Ilish', image: '/media/signature-7.jpg' },
       { name: 'Kolkata Fish Fry', image: '/media/signature-2.jpg' },
     ],
+    gallery: [
+      '/media/gallery-1.png',
+      '/media/gallery-2.png',
+      '/media/gallery-3.jpg',
+      '/media/gallery-4.jpg',
+      '/media/gallery-5.jpg',
+      '/media/gallery-6.jpg',
+      '/media/gallery-7.jpg',
+      '/media/gallery-8.jpg',
+    ],
     story:
       'Our first outlet began in 2016 as a small dining room inspired by family recipes. In this brand story, it has grown into a lively gathering place for office lunches, family dinners and festive meals. Guests especially enjoy the slow-cooked mutton and traditional fish preparations.',
     menuCategories: SHARED_MENU_CATEGORIES,
@@ -165,6 +176,7 @@ export const OUTLETS: OutletInfo[] = [
       { name: 'Drums of Heaven', image: '/media/outlet2-fav-4.jpg' },
       { name: 'Star-Anise Hakka Noodles', image: '/media/outlet2-fav-5.jpg' },
     ],
+    gallery: ['/media/outlet-2-cover.jpg'],
     story:
       'Opened in 2020, this branch brings homestyle Bengali cooking to the Sector V neighbourhood. Its relaxed atmosphere is designed for colleagues, students and families. The creamy prawn curry and fragrant pulao are local favourites.',
     menuCategories: SHARED_MENU_CATEGORIES,
@@ -202,8 +214,9 @@ export const OUTLETS: OutletInfo[] = [
       { name: 'Afghani Tengri Kebab', image: '/media/outlet3-fav-4.jpg' },
       { name: 'Caesar Salad', image: '/media/outlet3-fav-5.jpg' },
     ],
+    gallery: ['/media/outlet-3-cover.jpg', '/media/outlet-3-signboard.jpg'],
     story:
-      'Established in 2023, the Ballygunge outlet celebrates leisurely Bengali dining with a contemporary interior. Families and weekend diners return for banana-leaf fish, coconut prawn curry and classic desserts.',
+      'Established in 2023, Kabuli Darbar (Co-partner The Lay Lawn) in Kanchrapara Bagmore celebrates royal biriyani, smoky Awadhi kebabs, and warm family hospitality.',
     menuCategories: SHARED_MENU_CATEGORIES,
   },
 ];
