@@ -162,6 +162,8 @@ export const OUTLETS: OutletInfo[] = [
       { name: 'Lucknow Style Biryani', image: '/media/outlet2-fav-1.jpg' },
       { name: 'Awadhi Seekh Kebab', image: '/media/outlet2-fav-2.jpg' },
       { name: 'Chicken Ala Kiev', image: '/media/outlet2-fav-3.jpg' },
+      { name: 'Drums of Heaven', image: '/media/outlet2-fav-4.jpg' },
+      { name: 'Star-Anise Hakka Noodles', image: '/media/outlet2-fav-5.jpg' },
     ],
     story:
       'Opened in 2020, this branch brings homestyle Bengali cooking to the Sector V neighbourhood. Its relaxed atmosphere is designed for colleagues, students and families. The creamy prawn curry and fragrant pulao are local favourites.',

@@ -202,11 +202,11 @@ export const OutletDetailPage: React.FC<OutletDetailPageProps> = ({
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+          <div className="flex flex-wrap justify-center gap-6 mb-16">
             {outlet.favourites.map((fav) => (
               <div
                 key={fav.name}
-                className="rounded-2xl bg-[#FFFAF1] border border-[#DBC9AD] overflow-hidden shadow-sm"
+                className="w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] rounded-2xl bg-[#FFFAF1] border border-[#DBC9AD] overflow-hidden shadow-sm"
               >
                 <div className="aspect-[4/3] w-full overflow-hidden">
                   <img
