@@ -17,8 +17,8 @@ export const LuxuryFooter: React.FC = () => {
             <h2 className="font-display text-2xl font-semibold gold-gradient-text tracking-wide">
               THE LAY LAWN
             </h2>
-            <p className="text-xs tracking-[0.24em] uppercase text-[#F9F4EB]/70 mt-0.5">
-              Restaurant • Café
+            <p className="text-xs tracking-[0.18em] uppercase text-[#F9F4EB]/70 mt-0.5">
+              Served by BIMRAT STORY HOSPITALITY PVT LTD
             </p>
           </div>
           <p className="text-sm text-[#F9F4EB]/75 leading-relaxed max-w-lg">

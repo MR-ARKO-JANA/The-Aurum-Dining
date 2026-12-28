@@ -47,8 +47,8 @@ export const Navbar: React.FC = () => {
               <span className="block font-display text-base sm:text-lg font-semibold tracking-[0.14em] gold-gradient-text">
                 THE LAY LAWN
               </span>
-              <span className="block text-[10px] tracking-[0.22em] uppercase text-[#F9F4EB]/70">
-                Restaurant • Café
+              <span className="block text-[9px] sm:text-[10px] tracking-[0.14em] uppercase text-[#F9F4EB]/70">
+                Served by BIMRAT STORY HOSPITALITY PVT LTD
               </span>
             </div>
           </a>
@@ -119,8 +119,8 @@ export const Navbar: React.FC = () => {
                       <p className="font-display text-base font-semibold tracking-wider gold-gradient-text">
                         THE LAY LAWN
                       </p>
-                      <p className="text-[10px] tracking-[0.2em] uppercase text-[#F9F4EB]/65">
-                        Restaurant • Café
+                      <p className="text-[9px] tracking-[0.14em] uppercase text-[#F9F4EB]/65">
+                        Served by BIMRAT STORY HOSPITALITY PVT LTD
                       </p>
                     </div>
                   </div>

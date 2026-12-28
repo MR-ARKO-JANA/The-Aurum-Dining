@@ -99,8 +99,8 @@ export const IntroReveal: React.FC<IntroRevealProps> = ({ onComplete }) => {
             <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-wider gold-gradient-text">
               THE LAY LAWN
             </h2>
-            <p className="mt-1.5 text-xs tracking-[0.26em] uppercase text-[#F9F4EB]/75">
-              Restaurant • Café
+            <p className="mt-1.5 text-xs tracking-[0.18em] uppercase text-[#F9F4EB]/75">
+              Served by BIMRAT STORY HOSPITALITY PVT LTD
             </p>
           </motion.div>
         </motion.div>
