@@ -189,7 +189,8 @@ export const OUTLETS: OutletInfo[] = [
     tagline: 'Biriyani and Kababs • Co-partner The Lay Lawn',
     cardImage: '/media/outlet-3-cover.jpg',
     heroImage: '/media/outlet-3-cover.jpg',
-    address: 'Kanchrapara Bagmore, Opposite SBI ATM, West Bengal 743145',
+    address:
+      'ground floor, The Lay Lawn, 11/9/10 BHAGONPARA ROAD, Ghoshpara Rd, opposite to SBI bank, BAGMORE, Halisahar, Kanchrapara, West Bengal 743145',
     established: '2023',
     hours: 'Daily: 12:00 PM - 11:00 PM',
     phone: '+91 9903249799',
