@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowLeft,
   Clock,
@@ -7,7 +6,6 @@ import {
   Navigation,
   Phone,
   Sparkles,
-  X,
   Utensils,
 } from 'lucide-react';
 import { OutletInfo, OUTLETS } from '../data/outletsData';
@@ -36,9 +34,13 @@ export const OutletDetailPage: React.FC<OutletDetailPageProps> = ({
   onBack,
   onSelectOutlet,
 }) => {
-  const [showOffer, setShowOffer] = useState(false);
   const [galleryIdx, setGalleryIdx] = useState(0);
   const [prevGalleryIdx, setPrevGalleryIdx] = useState(0);
+
+  // Scroll to top when switching outlets
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [outlet.slug]);
 
   // Continuously cycle through the 8 outlet gallery photos with zero black gap
   useEffect(() => {
@@ -50,38 +52,6 @@ export const OutletDetailPage: React.FC<OutletDetailPageProps> = ({
     }, 3000);
     return () => window.clearInterval(timer);
   }, []);
-
-  // Show active outlet offer once per outlet per session
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'auto' });
-    const key = `aurum_offer_${outlet.slug}`;
-    if (sessionStorage.getItem(key) !== '1') {
-      const timer = window.setTimeout(() => setShowOffer(true), 220);
-      return () => window.clearTimeout(timer);
-    } else {
-      setShowOffer(false);
-    }
-  }, [outlet.slug]);
-
-  const closeOffer = () => {
-    sessionStorage.setItem(`aurum_offer_${outlet.slug}`, '1');
-    setShowOffer(false);
-  };
-
-  // Lock scroll & support Escape key when offer modal is open
-  useEffect(() => {
-    if (!showOffer) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') closeOffer();
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', onKeyDown);
-    };
-  }, [showOffer]);
 
   return (
     <div className="min-h-screen bg-[#0D0B0A] text-[#F9F4EB] overflow-x-hidden">
@@ -211,13 +181,6 @@ export const OutletDetailPage: React.FC<OutletDetailPageProps> = ({
             </div>
             <div className="pt-3 border-t border-[#D4AF37]/20 flex flex-wrap items-center justify-between gap-3">
               <span className="text-xs text-[#D4AF37] font-medium">{outlet.capacityLabel}</span>
-              <button
-                type="button"
-                onClick={() => setShowOffer(true)}
-                className="min-h-[38px] px-4 py-1.5 rounded-full border border-[#D4AF37]/50 text-[11px] font-semibold tracking-wider uppercase text-[#F5D77F] hover:bg-[#D4AF37] hover:text-[#0D0B0A] transition-colors"
-              >
-                View Outlet Offer
-              </button>
             </div>
           </div>
         </div>
@@ -403,63 +366,6 @@ export const OutletDetailPage: React.FC<OutletDetailPageProps> = ({
           </div>
         </div>
       </footer>
-
-      {/* Promotional Offer Popup (PDF Page 3 spec: max-w 420px, 44px top-left X, Escape closes) */}
-      <AnimatePresence>
-        {showOffer && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            onClick={closeOffer}
-            className="fixed inset-0 z-[90] bg-black/75 backdrop-blur-sm flex items-center justify-center p-5"
-            role="dialog"
-            aria-modal="true"
-            aria-label={`${outlet.name} special offer`}
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.92 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.94 }}
-              transition={{ duration: 0.25 }}
-              onClick={(e: React.MouseEvent) => e.stopPropagation()}
-              className="relative w-full max-w-[420px] max-h-[90dvh] overflow-y-auto rounded-3xl bg-[#FFFAF1] text-[#29241E] border border-[#D4AF37]/60 shadow-2xl"
-            >
-              {/* 44px Circular Close Button at Top-Left (12px from top & left) */}
-              <button
-                type="button"
-                onClick={closeOffer}
-                aria-label="Close special offer"
-                className="absolute top-3 left-3 z-10 w-[44px] h-[44px] rounded-full bg-white text-[#792D2B] shadow-md flex items-center justify-center hover:bg-[#792D2B] hover:text-white transition-colors"
-              >
-                <X className="w-5 h-5" />
-              </button>
-
-              <div className="aspect-[4/3] w-full overflow-hidden bg-[#181412]">
-                <img
-                  src={outlet.offer.image}
-                  alt={outlet.offer.dishName}
-                  className="w-full h-full object-cover"
-                />
-              </div>
-
-              <div className="p-6 text-center">
-                <p className="text-[11px] font-bold tracking-[0.22em] uppercase text-[#792D2B]">
-                  Today&apos;s Special Offer
-                </p>
-                <h3 className="font-display text-2xl font-bold text-[#0D0B0A] mt-1.5">
-                  {outlet.offer.dishName}
-                </h3>
-                <p className="font-display text-4xl font-bold text-[#792D2B] mt-2">
-                  {outlet.offer.discount}
-                </p>
-                <p className="mt-2 text-xs text-[#29241E]/75">{outlet.offer.terms}</p>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </div>
   );
 };
