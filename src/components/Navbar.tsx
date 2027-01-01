@@ -44,10 +44,10 @@ export const Navbar: React.FC = () => {
               alt="The Lay Lawn"
             />
             <div className="leading-tight min-w-0">
-              <span className="block font-display text-sm sm:text-lg font-semibold tracking-[0.12em] sm:tracking-[0.14em] gold-gradient-text truncate">
+              <span className="block font-display text-base sm:text-lg font-semibold tracking-[0.12em] sm:tracking-[0.14em] gold-gradient-text truncate">
                 THE LAY LAWN
               </span>
-              <span className="block text-[8.5px] sm:text-[10px] tracking-[0.08em] sm:tracking-[0.14em] uppercase text-[#F9F4EB]/70 truncate">
+              <span className="block text-[9.5px] sm:text-[10px] tracking-[0.06em] sm:tracking-[0.14em] uppercase text-[#F9F4EB]/75 leading-snug">
                 Served by BIMRAT STORY HOSPITALITY PVT LTD
               </span>
             </div>

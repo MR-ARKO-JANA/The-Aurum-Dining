@@ -197,6 +197,13 @@ export const FourMoments: React.FC = () => {
               <AnimatePresence mode="wait">
                 <motion.video
                   key={current.id}
+                  ref={(el: HTMLVideoElement | null) => {
+                    if (el) {
+                      el.defaultMuted = true;
+                      el.muted = true;
+                      el.play().catch(() => {});
+                    }
+                  }}
                   src={current.video}
                   autoPlay
                   loop

@@ -223,6 +223,13 @@ export const OurStoryFilm: React.FC = () => {
               <div className="aspect-video w-full relative">
                 <video
                   key={activeReel}
+                  ref={(el: HTMLVideoElement | null) => {
+                    if (el) {
+                      el.defaultMuted = true;
+                      el.muted = true;
+                      el.play().catch(() => {});
+                    }
+                  }}
                   src={activeReel === 'cooking' ? '/media/cooking.mp4' : '/media/plating.mp4'}
                   poster={
                     activeReel === 'cooking'
@@ -233,6 +240,7 @@ export const OurStoryFilm: React.FC = () => {
                   playsInline
                   loop
                   muted
+                  preload="auto"
                   className="w-full h-full object-cover"
                 />
 
