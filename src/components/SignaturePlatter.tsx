@@ -138,7 +138,7 @@ export const SignaturePlatter: React.FC = () => {
               <span className="block text-[10px] tracking-[0.2em] uppercase text-[#D4AF37]">
                 Platter Highlight
               </span>
-              <span className="font-display text-2xl sm:text-3xl font-semibold gold-gradient-text">
+              <span className="font-sans text-2xl sm:text-3xl font-bold tabular-nums gold-gradient-text leading-none">
                 ₹{activeDish.price}
               </span>
             </div>

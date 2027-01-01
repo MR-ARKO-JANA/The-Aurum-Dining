@@ -81,7 +81,7 @@ const FlipDishCard: React.FC<{ dish: FlameBestSeller }> = ({ dish }) => {
               </h3>
               <p className="text-xs text-[#F9F4EB]/65 mt-0.5">{dish.subtitle}</p>
             </div>
-            <span className="font-display text-xl font-semibold gold-gradient-text shrink-0">
+            <span className="font-sans text-xl font-bold tabular-nums gold-gradient-text shrink-0 leading-none">
               ₹{dish.price}
             </span>
           </div>
@@ -95,7 +95,7 @@ const FlipDishCard: React.FC<{ dish: FlameBestSeller }> = ({ dish }) => {
                 <Flame className="w-3.5 h-3.5" />
                 <span>Chef’s Flame Note</span>
               </span>
-              <span className="text-xs font-semibold text-[#F5D77F]">₹{dish.price}</span>
+              <span className="font-sans text-xs font-semibold tabular-nums text-[#F5D77F]">₹{dish.price}</span>
             </div>
 
             <h3 className="font-display text-xl font-semibold text-[#F9F4EB] mt-4">
