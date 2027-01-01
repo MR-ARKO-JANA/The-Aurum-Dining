@@ -31,23 +31,23 @@ export const Navbar: React.FC = () => {
             : 'bg-gradient-to-b from-[#0D0B0A]/85 via-[#0D0B0A]/45 to-transparent py-3.5'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-4">
           {/* Brand */}
           <a
             href="#hero"
-            className="flex items-center gap-3 min-h-[48px] group shrink-0"
+            className="flex items-center gap-2.5 sm:gap-3 min-h-[48px] group min-w-0 flex-1 lg:flex-initial"
           >
             <Logo3D
-              sizeClass="w-12 h-12 sm:w-14 sm:h-14"
+              sizeClass="w-10 h-10 sm:w-14 sm:h-14 shrink-0"
               interactive={false}
               className="transition-transform duration-300 group-hover:scale-105"
               alt="The Lay Lawn"
             />
-            <div className="leading-tight">
-              <span className="block font-display text-base sm:text-lg font-semibold tracking-[0.14em] gold-gradient-text">
+            <div className="leading-tight min-w-0">
+              <span className="block font-display text-sm sm:text-lg font-semibold tracking-[0.12em] sm:tracking-[0.14em] gold-gradient-text truncate">
                 THE LAY LAWN
               </span>
-              <span className="block text-[9px] sm:text-[10px] tracking-[0.14em] uppercase text-[#F9F4EB]/70">
+              <span className="block text-[8.5px] sm:text-[10px] tracking-[0.08em] sm:tracking-[0.14em] uppercase text-[#F9F4EB]/70 truncate">
                 Served by BIMRAT STORY HOSPITALITY PVT LTD
               </span>
             </div>
@@ -67,7 +67,7 @@ export const Navbar: React.FC = () => {
           </nav>
 
           {/* Desktop Call CTA & Mobile Trigger */}
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2.5 shrink-0">
             <a
               href={CONTACT.telHref}
               className="hidden sm:inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-full border border-[#D4AF37]/50 bg-[#181412]/90 text-xs font-semibold tracking-wider text-[#F5D77F] hover:bg-[#D4AF37] hover:text-[#0D0B0A] transition-colors"

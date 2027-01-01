@@ -358,7 +358,7 @@ export const FullMenuSection: React.FC = () => {
                         </h3>
                       </div>
 
-                      <span className="font-display text-base sm:text-lg font-bold text-[#9E7B1E] shrink-0 text-right">
+                      <span className="font-sans text-base sm:text-lg font-bold text-[#9E7B1E] shrink-0 text-right tabular-nums leading-none pt-0.5">
                         {item.priceLabel ?? `₹${item.price}`}
                       </span>
                     </div>
@@ -442,7 +442,7 @@ export const FullMenuSection: React.FC = () => {
                   <h3 className="font-display text-2xl font-bold text-[#0D0B0A] leading-snug">
                     {selectedDish.item.name}
                   </h3>
-                  <span className="font-display text-xl font-bold text-[#9E7B1E] shrink-0">
+                  <span className="font-sans text-xl font-bold text-[#9E7B1E] shrink-0 tabular-nums leading-none pt-1">
                     {selectedDish.item.priceLabel ?? `₹${selectedDish.item.price}`}
                   </span>
                 </div>

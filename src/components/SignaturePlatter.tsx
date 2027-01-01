@@ -166,13 +166,13 @@ export const SignaturePlatter: React.FC = () => {
 
         {/* Interactive Spinning Circular Platter */}
         <div
-          className="relative flex flex-col items-center justify-center pt-4 pb-6 select-none touch-pan-y"
+          className="relative flex flex-col items-center justify-center pt-4 pb-10 sm:pb-12 select-none touch-pan-y"
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
           onMouseEnter={() => setIsInteracting(true)}
           onMouseLeave={() => setIsInteracting(false)}
         >
-          <p className="text-[11px] tracking-[0.26em] uppercase text-[#D4AF37]/80 mb-6 flex items-center gap-2">
+          <p className="text-[11px] tracking-[0.26em] uppercase text-[#D4AF37]/80 mb-10 sm:mb-12 flex items-center gap-2">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Drag, Swipe or Tap Any Dish on the Platter</span>
           </p>
@@ -268,42 +268,42 @@ export const SignaturePlatter: React.FC = () => {
               </motion.div>
             </div>
 
-          <div className="relative w-[320px] h-[320px] sm:w-[470px] sm:h-[470px] md:w-[560px] md:h-[560px] flex items-center justify-center">
-            {/* Curved Rotating Brand Ring Text (cleanly outside the 8 dishes) */}
+          <div className="relative w-[300px] h-[300px] sm:w-[450px] sm:h-[450px] md:w-[540px] md:h-[540px] flex items-center justify-center">
+            {/* Curved Rotating Brand Ring Text (spread cleanly outside the 8 dishes) */}
             <svg
-              viewBox="0 0 540 540"
-              className="absolute inset-0 w-full h-full animate-spin-slow pointer-events-none"
+              viewBox="0 0 640 640"
+              className="absolute -inset-6 sm:-inset-8 md:-inset-10 w-[calc(100%+3rem)] h-[calc(100%+3rem)] sm:w-[calc(100%+4rem)] sm:h-[calc(100%+4rem)] md:w-[calc(100%+5rem)] md:h-[calc(100%+5rem)] animate-spin-slow pointer-events-none"
               aria-hidden="true"
             >
               <defs>
                 <path
                   id="platterTextCircle"
-                  d="M 270, 270 m -246, 0 a 246,246 0 1,1 492,0 a 246,246 0 1,1 -492,0"
+                  d="M 320, 320 m -292, 0 a 292,292 0 1,1 584,0 a 292,292 0 1,1 -584,0"
                 />
               </defs>
               <circle
-                cx="270"
-                cy="270"
-                r="194"
+                cx="320"
+                cy="320"
+                r="212"
                 fill="none"
                 stroke="rgba(212,175,55,0.28)"
                 strokeWidth="1"
               />
               <circle
-                cx="270"
-                cy="270"
-                r="234"
+                cx="320"
+                cy="320"
+                r="268"
                 fill="none"
-                stroke="rgba(212,175,55,0.16)"
+                stroke="rgba(212,175,55,0.2)"
                 strokeWidth="1"
                 strokeDasharray="4 6"
               />
               <text
-                fill="#D4AF37"
-                fontSize="11"
+                fill="#F5D77F"
+                fontSize="15"
                 fontWeight="600"
-                letterSpacing="5.1"
-                opacity="0.82"
+                letterSpacing="5.8"
+                opacity="0.92"
               >
                 <textPath href="#platterTextCircle">
                   THE AURUM DINING • BY THE LAY LAWN • NEW TOWN ACTION AREA II • KOLKATA •
@@ -344,7 +344,7 @@ export const SignaturePlatter: React.FC = () => {
             >
               {PLATTER_DISHES.map((dish, idx) => {
                 const angleRad = ((idx * stepAngle - 90) * Math.PI) / 180;
-                const radiusPct = 36;
+                const radiusPct = 34;
                 const leftPct = 50 + radiusPct * Math.cos(angleRad);
                 const topPct = 50 + radiusPct * Math.sin(angleRad);
                 const isActive = idx === activeIndex;

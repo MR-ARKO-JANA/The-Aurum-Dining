@@ -259,8 +259,9 @@ export const OutletDetailPage: React.FC<OutletDetailPageProps> = ({
                         className="flex items-baseline justify-between gap-4 text-base text-[#29241E]"
                       >
                         <span className="font-medium">{item.name}</span>
-                        <span className="font-semibold text-[#792D2B] shrink-0">
-                          Rs {item.price}
+                        <span className="w-[74px] shrink-0 flex items-baseline justify-between font-semibold text-[#792D2B] tabular-nums">
+                          <span>Rs</span>
+                          <span className="text-right">{item.price}</span>
                         </span>
                       </li>
                     ))}
