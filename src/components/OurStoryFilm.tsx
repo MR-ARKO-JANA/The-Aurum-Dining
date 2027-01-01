@@ -220,29 +220,47 @@ export const OurStoryFilm: React.FC = () => {
           {/* Right Column: Cooking Film + Curated Guest Reviews */}
           <div className="lg:col-span-6 space-y-6">
             <div className="relative rounded-3xl overflow-hidden border border-[#D4AF37]/35 bg-[#0D0B0A] shadow-[0_24px_60px_rgba(0,0,0,0.65)]">
-              <div className="aspect-video w-full relative">
-                <video
-                  key={activeReel}
-                  ref={(el: HTMLVideoElement | null) => {
-                    if (el) {
-                      el.defaultMuted = true;
-                      el.muted = true;
-                      el.play().catch(() => {});
-                    }
-                  }}
-                  src={activeReel === 'cooking' ? '/media/cooking.mp4' : '/media/plating.mp4'}
-                  poster={
-                    activeReel === 'cooking'
-                      ? '/media/hero-ambience-2.png'
-                      : '/media/chef-plating.jpg'
-                  }
-                  autoPlay
-                  playsInline
-                  loop
-                  muted
-                  preload="auto"
-                  className="w-full h-full object-cover"
-                />
+              <div className="aspect-video w-full relative bg-[#0D0B0A]">
+                {(
+                  [
+                    {
+                      id: 'cooking' as const,
+                      src: '/media/cooking.mp4',
+                      poster: '/media/hero-ambience-2.jpg',
+                    },
+                    {
+                      id: 'plating' as const,
+                      src: '/media/plating.mp4',
+                      poster: '/media/chef-plating.jpg',
+                    },
+                  ] as const
+                ).map((reel) => {
+                  const isActive = activeReel === reel.id;
+                  return (
+                    <video
+                      key={reel.id}
+                      ref={(el: HTMLVideoElement | null) => {
+                        if (el) {
+                          el.defaultMuted = true;
+                          el.muted = true;
+                          if (isActive) {
+                            el.play().catch(() => {});
+                          }
+                        }
+                      }}
+                      src={reel.src}
+                      poster={reel.poster}
+                      autoPlay
+                      playsInline
+                      loop
+                      muted
+                      preload={reel.id === 'cooking' ? 'auto' : 'metadata'}
+                      className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ${
+                        isActive ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
+                      }`}
+                    />
+                  );
+                })}
 
                 {/* Subtle luxury vignette (no play/pause buttons) */}
                 <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-[#0D0B0A]/60 via-transparent to-[#0D0B0A]/20" />

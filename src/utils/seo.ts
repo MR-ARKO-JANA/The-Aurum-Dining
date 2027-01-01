@@ -22,7 +22,7 @@ export function applyPageSeo({
   title,
   description,
   path,
-  image = '/media/landingpic.png',
+  image = '/media/landingpic.jpg',
   breadcrumbName,
 }: PageSeoConfig) {
   const canonicalUrl = `${BASE_URL}${path === '/' ? '/' : path}`;

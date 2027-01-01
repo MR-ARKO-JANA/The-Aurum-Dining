@@ -194,29 +194,33 @@ export const FourMoments: React.FC = () => {
 
             {/* Framed Stage Video Only with Fire-Flame Transition Wipe */}
             <div className="relative w-full max-w-xl aspect-[4/3] rounded-3xl overflow-hidden border border-[#D4AF37]/35 shadow-[0_24px_60px_rgba(0,0,0,0.65)] bg-[#181412]">
-              <AnimatePresence mode="wait">
-                <motion.video
-                  key={current.id}
-                  ref={(el: HTMLVideoElement | null) => {
-                    if (el) {
-                      el.defaultMuted = true;
-                      el.muted = true;
-                      el.play().catch(() => {});
-                    }
-                  }}
-                  src={current.video}
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  preload="auto"
-                  initial={{ opacity: 0, scale: 1.03 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.45 }}
-                  className="w-full h-full object-cover will-change-transform"
-                />
-              </AnimatePresence>
+              {CULINARY_STAGES.map((stage, idx) => {
+                const isActive = idx === activeIdx;
+                return (
+                  <video
+                    key={stage.id}
+                    ref={(el: HTMLVideoElement | null) => {
+                      if (el) {
+                        el.defaultMuted = true;
+                        el.muted = true;
+                        if (isActive) {
+                          el.play().catch(() => {});
+                        }
+                      }
+                    }}
+                    src={stage.video}
+                    poster={idx === 0 ? '/media/hero-ambience-1.jpg' : '/media/hero-ambience-2.jpg'}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    preload={idx === 0 ? 'auto' : 'metadata'}
+                    className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 will-change-transform ${
+                      isActive ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
+                    }`}
+                  />
+                );
+              })}
 
               {/* Golden-Amber Fire Flame Wipe on Stage Change */}
               <motion.div

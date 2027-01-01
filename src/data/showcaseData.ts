@@ -297,7 +297,7 @@ export const AMBIENCE_PANELS: AmbiencePanel[] = [
     description:
       'Warm cane pendant lighting, emerald velvet seating, and lotus bas-relief artistry create a refined indoor setting for family dinners and corporate hosting.',
     capacity: 'Intimate Tables & Private Alcoves',
-    image: '/media/hero-ambience-1.png',
+    image: '/media/hero-ambience-1.jpg',
   },
   {
     id: 'the-lay-lawn',
@@ -307,7 +307,7 @@ export const AMBIENCE_PANELS: AmbiencePanel[] = [
     description:
       'Surrounded by lush greenery in New Town Action Area II, our open-air lawn transitions effortlessly from golden-hour mocktails to starlit celebrations.',
     capacity: 'Open-Air Dining & Milestone Soirées',
-    image: '/media/hero-ambience-2.png',
+    image: '/media/hero-ambience-2.jpg',
   },
   {
     id: 'bespoke-catering',

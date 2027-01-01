@@ -18,7 +18,7 @@ export const HeroSection: React.FC = () => {
         className="absolute inset-0 z-0"
       >
         <img
-          src="/media/landingpic.png"
+          src="/media/landingpic.jpg"
           alt="The Lay Lawn fine dining restaurant interior in New Town Action Area II, Kolkata"
           fetchPriority="high"
           className="w-full h-full object-cover object-center contrast-[1.07] saturate-[1.08] brightness-[1.04]"

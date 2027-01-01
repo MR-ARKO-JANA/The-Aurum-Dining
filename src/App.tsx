@@ -65,7 +65,7 @@ export function App() {
         description:
           'The Lay Lawn — fine dining & multi-cuisine restaurant in New Town Action Area II, Rajarhat, Kolkata. Enjoy Royal Bengali, Mughlai, Chinese & Continental dining, family dinners, celebrations & bespoke catering. Call +91 9903249799.',
         path: '/',
-        image: '/media/landingpic.png',
+        image: '/media/landingpic.jpg',
       });
     }
   }, [activeOutlet]);
